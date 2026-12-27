@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FOLDA · Packaging quote calculator</title>
+<style>
+:root{--ink:#222820;--sub:#637064;--line:#d9ddd5;--orange:#d83d13;--bg:#fafbf8;--light:#f1f3ed;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 "Helvetica Neue",Arial,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:white;font-weight:600;transition:background-color .15s,border-color .15s}button:hover{border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3380de;outline-offset:3px}h1,h2,p,dl,dd,figure,fieldset{margin:0}h1,h2{letter-spacing:-.035em}svg{display:block}small{font-size:13px;color:var(--sub)}[hidden]{display:none!important}
+.wrap{width:min(1140px,92%);margin:0 auto}.row,.top,.brand,.actions,.switch,.smRow,.endbar,dt{display:flex;align-items:center}.row,.top,.endbar,.smRow{justify-content:space-between}.top{height:78px;border-bottom:1px solid var(--line);gap:10px}.brand{gap:10px;font-size:24px;font-weight:850;letter-spacing:-.05em}.brand svg{height:31px;width:31px}.tag{margin-left:6px;color:var(--sub);font-size:13px;font-weight:500;letter-spacing:.05em;border-left:1px solid var(--line);padding-left:16px}.actions{gap:10px}.switch{padding:3px;background:var(--light);border-radius:9px}.switch button{border:0;padding:5px 13px;background:none;font-size:13px;color:var(--sub);border-radius:7px}.switch button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 5px #17201d15}.reset{font-size:13px;color:var(--sub);padding:7px 9px;border-color:transparent;background:none;display:flex;align-items:center;gap:6px}
+main{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5.5vw,86px);padding:42px 0 30px}.left,.right{min-width:0}.kicker{color:var(--orange);font-size:11px;font-weight:700;letter-spacing:.16em;display:flex;align-items:center;gap:9px}.kicker:before{content:"";width:22px;border-top:2px solid currentColor}h1{font-size:clamp(32px,3vw,48px);line-height:1.2;margin:10px 0 11px}.lead{color:var(--sub);font-size:15px;margin-bottom:24px}
+.figure{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 36% 24%,#faf7ef,#eeeae0 61%,#e0dbd0);isolation:isolate;border:1px solid #22282009}.figure>svg{width:100%;height:auto}.stamp{position:absolute;left:24px;top:23px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#555a50}.stamp:before{content:"";background:#598964;width:8px;height:8px;border-radius:50%}.num{position:absolute;right:23px;top:23px;font:600 12px/1.4 monospace;letter-spacing:.06em;color:#56584e}.spec{position:absolute;bottom:21px;left:24px;font-weight:550;font-size:14px}.mm{position:absolute;bottom:21px;right:23px;color:#555d55;font-size:13px}
+.rate{margin-top:24px}.rate .row{margin-bottom:12px}.rate h2,legend,.right h2{font-size:16px;font-weight:650;letter-spacing:0}.rateGrid,.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.rateGrid>div{padding:12px 12px;background:#eff1ec;border-radius:10px;display:flex;flex-direction:column;gap:4px;align-items:center}.rateGrid span{font-size:13px;color:var(--sub)}.rateGrid b{font-size:18px}.rateGrid .current{background:#fae9df;box-shadow:inset 0 0 0 1px #e76b40}.rateGrid .current b,.rateGrid .current span{color:#ad320d}.note{display:block;margin-top:12px;font-size:12px}
+fieldset{padding:0;border:0;min-width:0}fieldset+fieldset{margin-top:23px}legend{padding:0 0 11px;width:100%}.idx{color:#8d978e;font-size:12px;margin-right:10px;font-weight:500;font-family:monospace}.opts button{display:flex;flex-flow:column;align-items:center;justify-content:center;gap:4px;padding:12px 2px;line-height:1.25;min-height:68px}.opts button[aria-pressed=true]{background:#f0f3ed;border-color:#2a372b;box-shadow:inset 0 0 0 1px #2a372b}.opts button small{font-weight:400;font-size:12px}.opts button b{font-size:15px;font-weight:600}.material b{display:flex;gap:7px;align-items:center}.chip{display:block;width:16px;height:16px;border-radius:50%;border:1px solid #272e251a}.qty{display:flex;gap:8px;align-items:center}.qty>button{flex:1;padding:11px 3px;font-size:14px;font-weight:500;min-height:45px}.qty>button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}.qty input{width:35%;min-width:72px;padding:9px 12px;background:white;border:1px solid #c4cbc2;border-radius:10px;font-size:17px;font-weight:600;text-align:center;height:45px;appearance:textfield;-moz-appearance:textfield}.qty input::-webkit-inner-spin-button{appearance:none}.qty input[aria-invalid=true]{border-color:var(--orange)}#error{color:#bb3512;font-size:13px;margin-top:7px}
+.bill{border-top:1px solid var(--line);padding-top:17px;margin-top:25px}.bill .smRow{font-size:14px;color:var(--sub);margin-bottom:7px}.bill .smRow b{color:var(--ink);font-weight:500}.final{margin:9px 0 15px;align-items:baseline}.final b{font-size:34px;line-height:1.24;letter-spacing:-.045em}.final span{font-size:16px;font-weight:650}.btn{border:0;border-radius:11px;color:white;background:var(--ink);padding:15px 19px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600}.cta{background:#d94013;width:100%;font-size:17px}.cta:hover{background:#b9350e}.foot{border-top:1px solid var(--line);padding:18px 0 28px;font-size:12px;color:var(--sub);display:flex;justify-content:space-between;gap:15px;align-items:center}.foot button{border:0;border-bottom:1px solid #a1a69c;background:none;padding:1px 0;font-size:12px;border-radius:0;white-space:nowrap;font-weight:500}.foot button:hover{color:var(--ink)}
+dialog{padding:0;border:0;color:var(--ink);border-radius:18px;max-height:90dvh;width:min(490px,94%);box-shadow:0 18px 120px #12150b20}dialog::backdrop{background:#10140e66;backdrop-filter:blur(4px)}.paper{padding:28px}.xx{width:34px;height:34px;line-height:30px;font-size:24px;color:#444;font-weight:400}.paper h2{font-size:27px;margin:20px 0 2px}dl{margin:21px 0;border-top:1px solid var(--line);padding-top:14px}dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:10px 0}dt{color:var(--sub);font-size:14px;white-space:nowrap}dd{text-align:right;font-size:15px;font-weight:530}.paper .final{border-top:1px solid var(--line);padding-top:17px}.paper .final b{font-size:28px}.paper .actions{margin-top:20px;align-items:stretch}.paper .actions button{flex:1;line-height:1.2;padding:15px 5px;font-size:14px}.copymsg{font-size:13px;color:#286338;margin-top:12px}.fallback{font:13px/1.5 monospace;border-radius:8px;width:100%;padding:8px;height:165px;resize:vertical}.entry{display:flex;flex-direction:column;gap:7px;font-size:14px}.entry input{padding:10px;border-radius:9px;border:1px solid #c7cfc3;max-width:100%;min-width:0;background:#fff;font-size:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 20px}.grid>.entry{min-width:0}.grid>.entry:first-child{grid-column:1/-1}.cost-head{font-weight:600;font-size:20px}
+@media(max-width:960px){.wrap{width:94%}.opts button b{font-size:14px}.opts button small{font-size:11px}.opts button{min-height:65px}.tag{display:none}.rateGrid>div{padding:10px 4px}.rateGrid span{font-size:12px}.right{padding-top:0}.material b{gap:5px}.chip{height:14px;width:14px}}
+@media(max-width:800px){.wrap{width:min(520px,91%)}main{display:flex;flex-direction:column;gap:22px;padding-top:25px}.top{height:61px}.brand{font-size:21px;gap:7px}.brand svg{width:26px;height:26px}.actions{gap:4px}.reset{padding:7px}.switch button{padding:5px 11px}.lead{font-size:14px;margin-bottom:16px}.kicker{font-size:10px}h1{font-size:31px;margin:7px 0}.figure>svg{height:clamp(208px,58vw,310px)}.stamp,.num{top:13px;font-size:11px}.spec,.mm{bottom:12px;font-size:12px}.stamp,.spec{left:15px}.mm,.num{right:15px}.figure{border-radius:15px}.rate{margin-top:18px}.rate h2,legend{font-size:15px}.rate small,small,.note{font-size:12px}.rateGrid>div{gap:1px;padding:7px 1px}.rateGrid b{font-size:16px}.rateGrid,.opts,.qty{gap:6px}.rate .row{margin-bottom:8px}.rate .note{margin-top:7px}fieldset+fieldset{margin-top:18px}legend{padding-bottom:8px}.opts button{min-height:62px;padding:10px 1px}.opts button b{font-size:14px}.bill{margin-top:20px}.final b{font-size:29px}.final span{font-size:15px}.foot{padding-top:12px}.paper{padding:21px}.paper h2{font-size:24px}.paper dd{font-size:14px}.paper .final b{font-size:24px}.paper .actions{gap:8px}.paper .actions button{font-size:13px}.paper .note{font-size:12px}.paper .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.right{display:contents}.left{display:contents}.left .intro{order:0}.figure{order:1;margin-top:-22px}.size{order:2}.material{order:3}.print{order:4}.quantity{order:5}.rate{order:6;margin-top:0}.bill{order:7;margin-top:0}.right fieldset+fieldset{margin-top:0}}
+@media(max-width:390px){.reset span{display:none}.mm{font-size:11px}.opts button b{font-size:13px}.opts button small{font-size:10px}.qty>button{font-size:12px}.rate .row{flex-wrap:wrap}.paper .final b{font-size:21px}.foot{font-size:11px}.chip{height:12px;width:12px}.brand{font-size:19px}}
+@media print{@page{size:A4;margin:21mm}body,html{background:#fff!important;color:#191e17!important}body>*:not(#receipt){display:none!important}body:has(#receipt[open]) *{visibility:visible}dialog#receipt{position:static;inset:unset;display:block!important;margin:0;width:100%;max-width:none;max-height:none;border:none;box-shadow:none}dialog::backdrop{display:none;background:transparent}.paper{padding:0}.paper .actions,.xx,.copymsg,.fallback{display:none!important}.paper .brand{font-size:29px}.paper h2{font-size:32px}.paper dl{margin-top:32px}.paper dl div{margin:18px 0}.paper dd,.paper dt{font-size:16px}}
+.backBar{width:min(1140px,91%);padding:12px 0 4px;display:flex;justify-content:space-between;align-items:center;color:#3c3e41;gap:8px;margin:auto;font:550 13px/1.4 'Helvetica Neue',Arial,sans-serif}.backBar a{display:inline-block;color:inherit;text-decoration:none;padding:6px}.backBar a:hover,a[aria-current]{text-decoration:underline;text-underline-offset:4px}a[aria-current]{font-weight:750;color:#182f9c}#homeLink{padding-left:0}.backBar a:focus-visible{outline:2px solid blue}@media print{.backBar{display:none}}</style>
+<link rel="icon" href="mark.svg" type="image/svg+xml"></head>
+<body><div class="backBar"><a id="homeLink" href="index.html#pricing">← Tianxing Ji</a><div><a href="?lang=en" lang="en">EN</a><a href="?lang=zh" lang="zh">中文</a><a href="?lang=ja" lang="ja">日本語</a></div></div><script>const wanted=new URLSearchParams(location.search).get('lang');
+const ui=['ja','zh','en'].includes(wanted)?wanted:'en';
+document.documentElement.lang=ui==='zh'?'zh-CN':ui;
+const home=document.getElementById('homeLink');
+home.href='index.html?lang='+ui+'#pricing';
+document.querySelector('.backBar a[lang="'+ui+'"]').setAttribute('aria-current','page');</script>
+<div class="wrap">
+<header class="top">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" fill="#e7491a"><path d="M1 8 15 1l15 7-14 7ZM1 10l14 7v14L1 24ZM17 17l13-7v7l-13 7Z"/></svg><span id="brand">FOLDA</span><span class="tag" data-k="sample"></span></div>
+<div class="actions"><button class="reset" id="reset"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v5h5M3 8a7.2 7.2 0 1 1 .7 6"/></svg><span data-k="reset"></span></button>
+<div class="switch" style="display:none"><button id="zh" lang="zh">中文</button><button id="en" lang="en">EN</button></div></div></header>
+<main>
+<div class="left">
+<div class="intro"><div class="kicker">CUSTOM PACKAGING</div><h1 data-k="title"></h1><p class="lead" data-k="lead"></p></div>
+<figure class="figure">
+<div class="stamp" data-k="live"></div><div id="code" class="num"></div>
+<svg viewBox="0 0 540 390" aria-hidden="true">
+<defs>
+ <linearGradient id="lid" x2=".8" y2="1"><stop stop-color="white" stop-opacity=".18"/><stop offset="1" stop-color="white" stop-opacity=".01"/></linearGradient>
+ <linearGradient id="side" x2="1" y2=".4"><stop stop-color="#271907" stop-opacity=".36"/><stop offset="1" stop-color="#1c1000" stop-opacity=".23"/></linearGradient>
+ <linearGradient id="front"><stop stop-color="#281900" stop-opacity=".11"/><stop offset=".96" stop-color="#4f2201" stop-opacity=".04"/></linearGradient>
+ <filter id="blur" x="-60%" y="-100%" width="240%" height="300%"><feGaussianBlur stdDeviation="11"/></filter>
+ <filter id="grain" x="0%" y="0%" width="100%" height="100%"><feTurbulence baseFrequency=".73" numOctaves="3" type="fractalNoise" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <path id="rim" d="M53 165 209 60 476 126 326 246Z"/>
+</defs>
+<g id="pack">
+<path d="M45 268 211 178 485 213 339 338Z" filter="url(#blur)" fill="#3b2514" opacity=".27"/>
+<path d="M68 254 214 165 471 206 326 326Z" filter="url(#blur)" fill="#1a1009" opacity=".32"/>
+<g id="body" fill="#f15d2e">
+<path d="M53 165 326 246 326 327 55 240Z"/><path d="M53 165 326 246 326 327 55 240Z" fill="url(#front)"/>
+<path d="M326 246 476 126 474 200 326 327Z"/><path d="M326 246 476 126 474 200 326 327Z" fill="url(#side)"/>
+<path d="M54 217 175 255q13 -12 25 8l125 40M327 251 474 134M326 302 474 179" fill="none" stroke="#311c0d" opacity=".4" stroke-width="1.5"/>
+<path d="M54 219 175 257q13 -12 25 8l125 40M327 303 474 181" fill="none" stroke="#fff" opacity=".23"/>
+<use href="#rim"/><use href="#rim" fill="url(#lid)"/>
+</g>
+<path d="M53 165 209 60 476 126 474 200 326 327 55 240Z" filter="url(#grain)" opacity=".14" style="mix-blend-mode:multiply"/>
+<path d="M54 165 326 246 475 126M326 246 326 326" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.2"/>
+<g id="ink" fill="#fff8eb">
+ <g transform="matrix(1 .282 -.94 .69 212 79)">
+ <g id="star" transform="translate(37 63)"><path d="M-7-30h14v60H-7zM-30-7h60V7h-60z"/><path d="M-7-30h14v60H-7zM-30-7h60V7h-60z" transform="rotate(45)"/></g>
+ <text id="lidName" x="74" y="76" font-size="38" font-family="Helvetica Neue,Arial,sans-serif" font-weight="850" letter-spacing="-2">FOLDA</text>
+ <text x="15" y="111" font-size="7.2" letter-spacing="2.2" font-weight="600">PACKED WITH CARE</text>
+ </g>
+ <g transform="matrix(1 .31 0 1 73 204)"><text x="0" y="0" font-size="9" font-weight="650" letter-spacing="1.2">OPEN HERE</text><path d="M75-3h19l-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.4" fill="none"/></g>
+ <g transform="matrix(1 -.81 0 1 410 216)" fill="currentColor"><path d="M0 0h2v21H0zm4 0h4v21H4zm7 0h1v21h-1zm3 0h2v21h-2zm5 0h1v21h-1zm4 0h4v21h-4zm7 0h2v21h-2zm4 0h3v21h-3zm6 0h1v21h-1zm3 0h3v21h-3z"/></g>
+</g>
+</g></svg>
+<figcaption><span class="spec" id="look"></span><span class="mm" id="mm"></span></figcaption>
+</figure>
+<div class="rate"><div class="row"><h2 data-k="tier"></h2><small data-k="unitNote"></small></div><div class="rateGrid" id="tiers"></div><small class="note" data-k="rule"></small></div>
+</div>
+<section class="right">
+<fieldset class="size"><legend><span class="idx">01</span><span data-k="size"></span></legend><div class="opts" id="sizes"></div></fieldset>
+<fieldset class="material"><legend><span class="idx">02</span><span data-k="finish"></span></legend><div class="opts" id="colors"></div></fieldset>
+<fieldset class="print"><legend><span class="idx">03</span><span data-k="print"></span></legend><div class="opts" id="prints"></div></fieldset>
+<fieldset class="quantity"><legend><span class="idx">04</span><span data-k="qty"></span></legend><div class="qty"><input id="qty" type="number" min="100" max="100000" step="1" value="500" inputmode="numeric" aria-describedby="error"><button data-q="100">100</button><button data-q="500">500</button><button data-q="1000">1,000</button><button data-q="5000">5,000</button></div><p role="alert" id="error" hidden></p></fieldset>
+<div class="bill" aria-live="polite"><div class="smRow"><span id="expression"></span><b id="sub"></b></div><div class="smRow"><span data-k="setup"></span><b id="setup"></b></div>
+<div class="row final"><span data-k="total"></span><b id="total"></b></div>
+<button class="btn cta" id="get"><span data-k="quote"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<small class="note" data-k="disclaimer"></small></div>
+</section>
+</main>
+<footer class="foot"><span data-k="local"></span><button id="edit" hidden style="display:none" data-k="edit"></button></footer>
+</div>
+<dialog id="receipt"><div class="paper"><div class="row"><div class="brand" id="qbrand"></div><button class="xx" data-close>×</button></div>
+<h2 data-k="sheet"></h2><small id="date"></small><dl id="details"></dl>
+<div class="row final"><span data-k="total"></span><b id="amount"></b></div><small class="note" data-k="disclaimer"></small><div class="actions"><button id="copy" data-k="copy"></button><button class="btn" id="save" data-k="save"></button></div><p class="copymsg" id="status" role="status"></p><textarea class="fallback" id="fallback" readonly hidden></textarea></div></dialog>
+<script id="config" type="application/json">{"name":"FOLDA","base":[140,180,260],"finish":[0,15,30],"print":[0,40,80],"fee":[0,9000,16000],"editor":false}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const original=JSON.parse(el('config').textContent);
+let cfg=JSON.parse(JSON.stringify(original));
+const locale={
+ ja:{"sample": "デモ", "reset": "リセット", "title": "梱包箱の見積もり", "lead": "サイズ、紙の色、印刷を選ぶと数量別の価格が表示されます。", "live": "プレビュー", "tier": "数量別の単価", "unitNote": "人民元／個、製版費別", "rule": "注文全体に数量割引が適用されます。単価は小数第2位までに丸めてから計算します。", "size": "箱のサイズ（mm）", "finish": "紙の色", "print": "印刷", "qty": "注文数（100個から）", "setup": "製版費（初回）", "total": "見積合計（人民元）", "quote": "見積書を見る", "disclaimer": "金額はサンプルです。税金・送料は含まれていません。", "local": "デモ用の価格です。注文は送信されません。", "edit": "サンプル価格の変更", "color": ["クラフト", "白", "オレンジ"], "prints": ["印刷なし", "1色印刷", "2色印刷"], "sizes": ["S", "M", "L"], "qtyunit": " 個", "base": "基本料金", "per": " / 個", "bad": "100〜100,000の整数を入力してください。", "sheet": "梱包箱の見積書", "copy": "明細をコピー", "save": "印刷・PDF保存", "copied": "コピーしました", "manual": "以下のテキストを選択してコピーしてください。", "close": "閉じる", "detail": ["サイズ", "紙の色", "印刷", "数量", "単価", "小計", "製版費"], "expr": "製品", "unit": "単価"},
+ zh:{sample:"交互演示",reset:"重置",title:"定制飞机盒报价",lead:"选尺寸、纸色和印刷方式，立即查看阶梯价。",live:"效果预览",tier:"阶梯单价",unitNote:"人民币 / 个，另计制版费",rule:"整单按所在档计价，单价四舍五入到分，再乘数量。",size:"盒型尺寸 · 毫米",finish:"外层纸色",print:"印刷方式",qty:"订购数量 · 100 个起",setup:"一次性制版费",total:"预估合计 (CNY)",quote:"生成报价单",disclaimer:"演示价格，不含税费及运费。实际价格以双方确认为准。",local:"模拟案例 · 仅在本机计算，不提交订单。",edit:"修改示例价目表",color:["原色牛皮","雾面白","柿子橙"],prints:["无印刷","单色印刷","双色印刷"],sizes:["小号 S","中号 M","大号 L"],qtyunit:" 个",base:"基础价",per:" / 个",bad:"请输入 100 至 100,000 之间的整数。",sheet:"包装定制报价单",copy:"复制报价",save:"打印 / 存为 PDF",copied:"已复制报价明细",manual:"请长按或全选下方文字复制。",close:"关闭",detail:["尺寸","纸色","印刷","数量","阶梯单价","产品小计","制版费"],hint:"修改后可预览，或另存不带编辑按钮的演示网页。金额单位为元，阶梯折扣固定为原价、92 折和 86 折。前端价格公开，请勿填入内部成本。",brand:"品牌简称（最多 8 个字符）",basefield:["小号单价","中号单价","大号单价"],finishfield:["牛皮加价 / 个","白色加价 / 个","橙色加价 / 个"],printfield:["不印加价 / 个","单色加价 / 个","双色加价 / 个"],feefield:["不印制版费","单色制版费","双色制版费"],apply:"应用预览",download:"另存演示网页",saved:"已请求下载。请检查下载文件夹。",nameError:"请输入品牌名。",expr:"产品",unit:"单价"},
+ en:{sample:"INTERACTIVE DEMO",reset:"Reset",title:"Custom mailer boxes",lead:"Pick your box and see volume pricing instantly.",live:"Live preview",tier:"Volume pricing",unitNote:"CNY per box, excluding setup",rule:"One tier applies to the full order. Unit prices are rounded to ¥0.01 first.",size:"Box size · mm",finish:"Paper finish",print:"Printing",qty:"Order quantity · min. 100",setup:"One-time setup",total:"Estimate (CNY)",quote:"View quote",disclaimer:"Illustrative prices only. Tax and shipping excluded. Subject to confirmation.",local:"Sample project · Local calculation only. No order is placed.",edit:"Edit sample rates",color:["Kraft","Matte white","Tangerine"],prints:["Unprinted","One color","Two colors"],sizes:["Small","Medium","Large"],qtyunit:" pcs",base:"Included",per:" / pc",bad:"Enter a whole number between 100 and 100,000.",sheet:"Mailer box estimate",copy:"Copy quote",save:"Print / Save PDF",copied:"Quote copied",manual:"Select the text below to copy it.",close:"Close",detail:["Size","Paper finish","Printing","Quantity","Unit price","Subtotal","Setup fee"],hint:"Preview your edits or download a demo without the editor. Enter CNY values. Tiers use 100%, 92% and 86% of the base unit rate. All browser rates are public. Never include private costs.",brand:"Short brand name (max. 8 characters)",basefield:["Small unit price","Medium unit price","Large unit price"],finishfield:["Kraft extra / pc","White extra / pc","Orange extra / pc"],printfield:["Plain extra / pc","1 color extra / pc","2 colors extra / pc"],feefield:["Plain setup","1 color setup","2 colors setup"],apply:"Preview",download:"Save demo HTML",saved:"Download requested. Check your downloads.",nameError:"Enter a brand name.",expr:"Items",unit:"Each"}
+};
+let lang=ui,size=1,finish=2,printMode=1,quoteText='';
+const dims=['160 × 110 × 50','240 × 160 × 80','320 × 220 × 100'],paper=['#c49661','#fbfaf7','#f35b28'],bands=['100 – 499','500 – 999','1,000+'],factors=[100,92,86];
+function money(cents){return '¥'+(cents/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function count(n){return n.toLocaleString('en-US')}
+function pricing(n){
+  const raw=cfg.base[size]+cfg.finish[finish]+cfg.print[printMode];
+  const rates=factors.map(f=>Math.floor((raw*f+50)/100));
+  const valid=Number.isInteger(n)&&n>=100&&n<=100000;
+  const tier=valid?(n>=1000?2:n>=500?1:0):-1;
+  const unit=rates[tier],fee=cfg.fee[printMode];
+  return {n,rates,tier,valid,unit,fee,sub:valid?n*unit:null,total:valid?n*unit+fee:null};
+}
+function node(tag,value,cls){
+ const item=document.createElement(tag);if(value!==undefined)item.textContent=value;if(cls)item.className=cls;return item;
+}
+function group(id,labels,values,idx,handler){
+ const root=el(id);root.replaceChildren();
+ labels.forEach((label,i)=>{
+ const button=node('button'),b=node('b',label);
+ if(id==='colors'){const dot=node('i',undefined,'chip');dot.style.backgroundColor=paper[i];b.prepend(dot)}
+ button.append(b,node('small',values[i]));button.setAttribute('aria-pressed',i===idx);button.onclick=()=>{handler(i);update();root.children[i].focus({preventScroll:true})};root.append(button)
+ });
+}
+function selected(id,idx){Array.from(el(id).children).forEach((e,i)=>e.setAttribute('aria-pressed',i===idx))}
+function render(){
+ const t=locale[lang];document.documentElement.lang=lang==='zh'?'zh-CN':lang;
+ document.title=cfg.name+' · '+t.title;
+ document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t[e.dataset.k]);
+ document.querySelectorAll('[data-close]').forEach(e=>e.setAttribute('aria-label',t.close));
+ el('reset').setAttribute('aria-label',t.reset);el('qty').setAttribute('aria-label',t.qty);el('fallback').setAttribute('aria-label',t.copy);
+ ['zh','en'].forEach(id=>el(id).setAttribute('aria-pressed',lang===id));
+ const formatted=values=>values.map(c=>c?'+'+money(c)+t.per:t.base);
+ group('sizes',t.sizes,dims,size,i=>size=i);group('colors',t.color,formatted(cfg.finish),finish,i=>finish=i);group('prints',t.prints,formatted(cfg.print),printMode,i=>printMode=i);
+ el('brand').textContent=el('lidName').textContent=cfg.name;
+ el('lidName').setAttribute('font-size',Math.min(38,147/Math.max(1,Array.from(cfg.name).reduce((s,c)=>s+(c.codePointAt(0)>255?1:.72),0))));
+ el('edit').hidden=!cfg.editor;update();
+}
+function update(){
+ const t=locale[lang],p=pricing(el('qty').valueAsNumber);
+ selected('sizes',size);selected('colors',finish);selected('prints',printMode);
+ document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.q)===p.n));
+ el('error').hidden=p.valid;el('error').textContent=p.valid?'':t.bad;el('qty').setAttribute('aria-invalid',!p.valid);el('get').disabled=!p.valid;
+ el('mm').textContent=dims[size]+' mm';el('code').textContent='BX-0'+(size+1);
+ el('look').textContent=t.color[finish]+'  ·  '+t.prints[printMode];
+ el('pack').setAttribute('transform','translate(270 195) scale('+[.81,1,1.09][size]+') translate(-270 -195)');
+ el('body').setAttribute('fill',paper[finish]);el('ink').style.display=printMode?'':'none';
+ const primary=finish===2?'#fff6dd':'#242f27';el('ink').setAttribute('fill',primary);el('ink').style.color=primary;
+ el('star').setAttribute('fill',printMode===2?(finish===2?'#252c22':'#e64010'):primary);
+ el('tiers').replaceChildren(...p.rates.map((rate,i)=>{const d=node('div');d.append(node('span',bands[i]+t.qtyunit),node('b',money(rate)));if(i===p.tier)d.className='current';return d}));
+ el('expression').textContent=p.valid?money(p.unit)+' × '+count(p.n)+t.qtyunit:t.expr;
+ el('sub').textContent=p.valid?money(p.sub):'—';el('setup').textContent=p.valid?money(p.fee):'—';el('total').textContent=p.valid?money(p.total):'—';
+ return p;
+}
+function receipt(show=true){
+ const t=locale[lang],p=update();if(!p.valid){el('details').replaceChildren();el('amount').textContent='—';el('date').textContent=t.bad;el('qbrand').textContent=cfg.name;return}
+ const date=new Date().toLocaleDateString(lang==='en'?'en-US':lang==='ja'?'ja-JP':'zh-CN',{year:'numeric',month:'short',day:'numeric'});
+ const values=[dims[size]+' mm',t.color[finish],t.prints[printMode],count(p.n)+t.qtyunit,money(p.unit),money(p.sub),money(p.fee)];
+ el('qbrand').textContent=cfg.name;el('date').textContent=date;
+ el('details').replaceChildren(...values.map((v,i)=>{const div=node('div');div.append(node('dt',t.detail[i]),node('dd',v));return div}));
+ el('amount').textContent=money(p.total);
+ const colon=lang==='zh'?'：':': ';
+ quoteText=[cfg.name+' · '+t.sheet,date,...values.map((v,i)=>t.detail[i]+colon+v),t.total+colon+money(p.total),t.disclaimer].join('\n');
+ el('status').textContent='';el('fallback').hidden=true;if(show)el('receipt').showModal();
+}
+el('qty').oninput=update;document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{el('qty').value=b.dataset.q;update()});
+el('reset').onclick=()=>{size=1;finish=2;printMode=1;el('qty').value=500;cfg=JSON.parse(JSON.stringify(original));render()};
+el('zh').onclick=()=>{lang='zh';render()};el('en').onclick=()=>{lang='en';render()};el('get').onclick=()=>receipt();
+el('save').onclick=()=>window.print();window.addEventListener('beforeprint',()=>receipt(false));
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(quoteText);el('status').textContent=locale[lang].copied}
+ catch{const a=el('fallback');a.hidden=false;a.value=quoteText;a.focus();a.select();el('status').textContent=locale[lang].manual}
+};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+for(const d of document.querySelectorAll('dialog'))d.onclick=e=>{if(e.target===d)d.close()};
+render();
+</script>
+</body></html>

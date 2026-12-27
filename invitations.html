@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Invitation Studio · Tianxing Ji</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeeae3;color:#20201e;font:15px/1.5 'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei',sans-serif}button,input,textarea{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer;font-weight:550}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #6186b9;outline-offset:2px}button,input,textarea,fieldset{border:0;min-width:0;margin:0;padding:0}button{background:none}h1,p{margin:0}[hidden]{display:none!important}.row,header,main,.tools,.brand,.themes,.fieldRow,.caption{display:flex;align-items:center}header,.row,.caption{justify-content:space-between}.page{width:min(1130px,90%);margin:auto}header{height:77px;border-bottom:1px solid #cfcac2}.brand{gap:10px;font-size:22px;font-weight:650;letter-spacing:.02em}.brand small{font:600 10px/1.1 Georgia,serif;letter-spacing:.17em;margin-left:6px;color:#777267}.logo{height:30px;width:30px}.tools{gap:15px;color:#746e64;font-size:13px}.tools button{border-bottom:1px solid #aaa296;padding:0 0 1px}.tools button:hover{color:#161615}main{align-items:flex-start;justify-content:space-between;gap:8%;padding:39px 0 28px}.showcase{width:47%;position:sticky;top:20px}.card{background:#282531;aspect-ratio:3/4;box-shadow:0 20px 35px #36141322,0 2px 7px #230c181a;overflow:hidden}.card img{display:block;width:100%;height:100%;object-fit:contain;-webkit-touch-callout:default;user-select:auto}.caption{font-size:13px;margin-top:18px;color:#635c54}.pagers{display:flex;align-items:center;gap:12px}.pagers button{width:32px;height:32px;border:1px solid #b9b3a9;background:transparent;border-radius:50%;font:21px/1 Arial}.pagers button:enabled:hover{background:#fff8ef}#count{color:#2b2827;font-size:14px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+form{width:45%;padding-top:6px}.kicker{font:650 11px/1.2 Arial;letter-spacing:.19em;color:#943c28}.kicker:before{content:'✳';font-size:16px;margin-right:9px}h1{font-size:clamp(30px,3vw,42px);letter-spacing:-.04em;line-height:1.25;margin:8px 0}p{color:#70685e;font-size:14px}.intro{margin-bottom:26px}.themes{gap:8px}.themes button{flex:1;background:#f9f7f2;border:1px solid #d2cdc3;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 3px;font-size:14px}.themes i{display:block;width:17px;height:17px;border-radius:50%}.themes button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #27261f;border-color:#27261f}.themes button:hover,input:hover,textarea:hover{border-color:#736c5f}.fieldRow{gap:13px;align-items:flex-start}label,legend{font-size:14px;font-weight:550;display:block}legend{padding:0;margin-bottom:8px;width:100%}label{flex:1;min-width:0;margin-top:17px}input,textarea{display:block;background:#fffcf7;border-radius:8px;padding:11px 14px;border:1px solid #d2cdc3;font-size:16px;font-weight:400;margin-top:7px;width:100%;line-height:1.4}input{height:46px}textarea{resize:vertical;height:103px;min-height:77px}.helper{font-size:12px;font-weight:400;color:#716c60}.actions{display:grid;grid-template-columns:1fr 1.18fr;gap:10px;margin-top:20px}.actions button{border-radius:10px;padding:15px 3px;background:#fffcf7;border:1px solid #282723;display:flex;align-items:center;justify-content:center;gap:7px}.actions button:hover{background:#e0d5c7}.actions .primary{background:#24221f;color:#fff}.actions .primary:hover{background:#4d4036}.foot{color:#655e55;font-size:12px;margin-top:13px}.tip{font-size:14px;color:#9b2813;margin-top:7px}.editing .card{opacity:.6}#progress{font-size:13px;color:#3e5c43;margin-top:7px}.footline{border-top:1px solid #cfcac2;padding:18px 0 25px;font-size:12px;color:#696156;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:980px){main{gap:5%}.showcase{width:46%}form{width:49%}.themes button{font-size:13px;gap:5px}.brand small{display:none}.actions button{font-size:14px}.actions svg{display:none}.intro{margin-bottom:17px}.fieldRow{gap:10px}.page{width:94%}}
+@media(max-width:760px){.page{width:min(91%,490px)}header{height:56px}.brand{font-size:19px;gap:7px}.tools{font-size:12px}.tools span{display:none}.logo{width:25px;height:25px}main{display:flex;flex-direction:column;padding:22px 0 18px;gap:18px}form{display:contents}.intro{order:-2;margin:0}.showcase{position:static;width:min(88%,350px);align-self:center;order:-1}.caption{font-size:12px;margin-top:12px}.pagers{gap:8px}.pagers button{width:29px;height:29px;font-size:19px}.kicker{display:none}h1{font-size:28px;margin:0 0 4px}.intro p{font-size:13px}label,.actions,.foot,.tip,#progress{margin-top:0}fieldset,.fieldRow,form>label,.actions,.tip,.foot,#progress{width:100%}.fieldRow{gap:8px}input{font-size:16px;padding:9px 8px}.helper{font-size:12px}.footline{font-size:11px;flex-wrap:wrap}.fieldRow.time label:first-child{flex:1.3}.fieldRow.time label:last-child{flex:.8}.actions button{min-height:50px}.actions{gap:8px}.themes{gap:7px}#progress:empty{display:none}.themes button{font-size:13px}.themes i{width:15px;height:15px}.tip{order:0}.card{box-shadow:0 9px 17px #3313281f}}
+@media(max-width:365px){.actions button{font-size:13px}.themes button{font-size:12px}.themes i{width:12px;height:12px}.fieldRow{flex-wrap:wrap}.fieldRow.time{flex-wrap:nowrap}.fieldRow:not(.time) label{flex-basis:100%}.caption{font-size:11px}.helper{font-size:11px}}
+.backBar{width:min(1140px,91%);padding:12px 0 4px;display:flex;justify-content:space-between;align-items:center;color:#3c3e41;gap:8px;margin:auto;font:550 13px/1.4 'Helvetica Neue',Arial,sans-serif}.backBar a{display:inline-block;color:inherit;text-decoration:none;padding:6px}.backBar a:hover,a[aria-current]{text-decoration:underline;text-underline-offset:4px}a[aria-current]{font-weight:750;color:#182f9c}#homeLink{padding-left:0}.backBar a:focus-visible{outline:2px solid blue}@media print{.backBar{display:none}}html[lang="en"] h1{font-size:clamp(26px,3.2vw,44px)}html[lang="ja"] .actions button{padding-inline:4px}html[lang="en"] #save{white-space:nowrap}.card img{height:auto} @media(max-width:440px){html[lang="en"] .themes button{gap:4px;font-size:12px} .actions button{padding-inline:3px!important}html[lang="ja"] .helper{font-size:10px}html[lang="ja"] .actions button{font-size:12px} .row{flex-wrap:wrap}}</style><link rel="icon" href="mark.svg" type="image/svg+xml"></head>
+<body><div class="backBar"><a id="homeLink" href="index.html#invitations">← Tianxing Ji</a><div><a href="?lang=en" lang="en">EN</a><a href="?lang=zh" lang="zh">中文</a><a href="?lang=ja" lang="ja">日本語</a></div></div><script>const wanted=new URLSearchParams(location.search).get('lang');
+const ui=['ja','zh','en'].includes(wanted)?wanted:'en';
+document.documentElement.lang=ui==='zh'?'zh-CN':ui;
+const home=document.getElementById('homeLink');
+home.href='index.html?lang='+ui+'#invitations';
+document.querySelector('.backBar a[lang="'+ui+'"]').setAttribute('aria-current','page');</script>
+<div class="page">
+<header><div class="brand"><svg class="logo" viewBox="0 0 32 32" fill="none" stroke="#8d3728" stroke-width="2"><rect x="2" y="6" width="28" height="21" rx="3"/><path d="m3 8 13 10 13-10M3 25l9-10m17 10-9-10"/></svg>纸上有约 <small>STUDIO</small></div>
+<div class="tools"><span>本地工具 · 演示版</span><button id="reset">重置示例</button></div></header>
+<main>
+<section class="showcase">
+<div class="card"><img id="view" alt="邀请函预览"></div>
+<div class="caption"><span>长按图片也可保存</span><div class="pagers"><button id="prev" aria-label="上一张">‹</button><span id="count" aria-live="polite">01 / 03</span><button id="next" aria-label="下一张">›</button></div></div>
+</section>
+<form id="form" autocomplete="off" novalidate>
+<div class="intro"><div class="kicker">INVITATION STUDIO</div><h1>批量生成专属邀请函</h1><p>每行一个名字，导出每位来宾各自的邀请函。</p></div>
+<fieldset><legend>选择配色</legend><div class="themes" id="themes"><button type="button" aria-pressed="true"><i style="background:#8b1d28"></i>朱红鎏金</button><button type="button" aria-pressed="false"><i style="background:#142844"></i>午夜深蓝</button><button type="button" aria-pressed="false"><i style="background:#677158"></i>松绿暖白</button></div></fieldset>
+<div class="fieldRow"><label>活动名称<input id="event" required maxlength="18" value="春日之夜"></label><label>主办方<input id="host" required maxlength="26" value="弧光设计社"></label></div>
+<div class="fieldRow time"><label>活动日期<input type="date" id="date" required min="1900-01-01" max="2100-12-31" value="2027-04-17"></label><label>开始时间<input id="time" type="time" required value="19:00"></label></div>
+<label>地点<input id="place" required maxlength="40" value="海岸会客厅 · 三层露台"></label>
+<label><span class="row"><span>来宾名单</span><span class="helper" id="hint">每行 1 位，最多 30 位</span></span><textarea id="names" required maxlength="1500" aria-describedby="hint" spellcheck="false">林安
+Emma Chen
+陈小满</textarea></label>
+<p class="tip" id="error" role="alert" hidden></p>
+<div class="actions"><button id="save" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>保存当前 PNG</button><button id="batch" class="primary" type="button">打包下载 3 张 · ZIP</button></div>
+<p id="progress" role="status"></p>
+<p class="foot">图片为 1080 × 1440 像素。名单只在本页处理，刷新后不会主动保留。</p></form>
+</main>
+<div class="footline"><span>虚构活动示例 · 不发送邀请，不收集报名。</span><span>PNG &nbsp;/&nbsp; ZIP</span></div>
+</div>
+<script>
+'use strict';
+const column={zh:0,en:1,ja:2}[ui];
+const words=[["诚  挚  邀  请", "G U E S T    O F    H O N O R", "ご 招 待"], ["来宾姓名", "Guest name", "お名前"], ["请补全活动名称、主办方、有效日期、时间和地点。", "Complete the event, host, date, time and venue.", "イベント名、主催者、有効な日付・時刻と会場を入力してください。"], ["请填写至少一位来宾。", "Add at least one guest.", "1名以上入力してください。"], ["一次最多 30 位，请拆成多份名单。", "The limit is 30 guests per batch. Split the list and try again.", "1回につき30名までです。リストを分けてください。"], ["姓名请控制在 24 个字符以内。", "Each name can contain up to 24 characters.", "お名前は24文字以内です。"], ["正在生成 ", "Creating ", "作成中 "], ["邀请函-", "Invitations-", "招待状-"], ["已请求下载。如未保存，请使用系统浏览器打开。", "Download requested. If nothing happens, open this page in your system browser.", "ダウンロードを開始しました。保存されない場合は標準ブラウザでお試しください。"], ["导出失败，请减少人数重试或逐张保存。", "Export failed. Try fewer guests or save one at a time.", "出力できませんでした。人数を減らすか、1枚ずつ保存してください。"]], strings=new Map([["纸上有约", "Paper", "招待状"], ["本地工具 · 演示版", "Local demo", "ローカルデモ"], ["重置示例", "Reset", "リセット"], ["邀请函预览", "Invitation preview", "招待状プレビュー"], ["长按图片也可保存", "Press and hold to save", "長押しでも保存できます"], ["上一张", "Previous guest", "前の招待状"], ["下一张", "Next guest", "次の招待状"], ["批量生成专属邀请函", "Personalized invitations", "招待状の一括作成"], ["每行一个名字，导出每位来宾各自的邀请函。", "Enter one sample name per line to make an invitation for each guest.", "サンプルの名前を1行に1名ずつ入力して、個別の招待状を作成します。"], ["选择配色", "Color palette", "配色"], ["朱红鎏金", "Crimson", "紅と金"], ["午夜深蓝", "Midnight", "夜空"], ["松绿暖白", "Sage", "若草色"], ["活动名称", "Event", "イベント名"], ["主办方", "Host", "主催者"], ["活动日期", "Date", "開催日"], ["开始时间", "Time", "開始時間"], ["地点", "Venue", "会場"], ["来宾名单", "Sample guests", "サンプル名簿"], ["每行 1 位，最多 30 位", "One per line, up to 30", "1行に1名、最大30名"], ["保存当前 PNG", "Save PNG", "PNGで保存"], ["图片为 1080 × 1440 像素。名单只在本页处理，刷新后不会主动保留。", "Images are 1080 × 1440 px. The guest list stays on this device. Use fictional names for the demo.", "画像は1080 × 1440 pxです。名簿はブラウザ内でのみ処理します。架空の名前でお試しください。"], ["虚构活动示例 · 不发送邀请，不收集报名。", "Sample event. No invitations are sent and no RSVPs are collected.", "架空のイベントです。招待状の送信や出欠管理は行いません。"], ["春日之夜", "Gala Night", "春の夕べ"], ["弧光设计社", "Studio Arco", "アーチデザイン"], ["海岸会客厅 · 三层露台", "The Glasshouse   /   Osaka", "大阪グラスホール・3階テラス"], ["林安\nEmma Chen\n陈小满", "Emma Chen\nJamie Lin\nEmma Chen", "佐藤 ひかり\nEmma Chen\n佐藤 ひかり"]].map(z=>[z[0],z[column]]));
+const root=document.querySelector('.page');
+const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){
+ const n=walker.currentNode,s=n.nodeValue.trim();
+ if(strings.has(s))n.nodeValue=n.nodeValue.replace(s,strings.get(s));
+}
+for(const el of root.querySelectorAll('[aria-label]')){const key=el.getAttribute('aria-label');if(strings.has(key))el.setAttribute('aria-label',strings.get(key))}
+for(const input of root.querySelectorAll('input,textarea')){
+ if(strings.has(input.defaultValue))input.defaultValue=strings.get(input.defaultValue);
+ input.value=input.defaultValue;
+}
+document.title=strings.get('批量生成专属邀请函')+' · Tianxing Ji';
+const e=id=>document.getElementById(id),canvas=document.createElement('canvas');
+canvas.width=1080;canvas.height=1440;
+const c=canvas.getContext('2d'),dpr=1;
+const palettes=[
+ ['#6c0e24','#aa3024','#f0b36a','#fff1d6','#ed7553','#efc48a'],
+ ['#0c1d30','#163d67','#a7ccff','#e9f4ff','#5288c0','#bdddfa'],
+ ['#eef0e1','#e8dec2','#647956','#243e37','#8ca076','#586b51']
+];
+const zhSerif='"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif',zhSans='"Helvetica Neue",Arial,"PingFang SC","Microsoft Yahei",sans-serif';
+let at=0,palette=0,working=false,lastUrl='',revision=0;
+const data=()=>Object.fromEntries(['event','host','date','time','place','names'].map(id=>[id,e(id).value.trim()]));
+const guests=names=>names.split(/\r?\n/).map(n=>n.trim()).filter(Boolean);
+function label(text,x,y,px,maxWidth,face,color,weight=500,align='center'){
+ c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic';c.font=weight+' '+px+'px '+face;
+ const w=c.measureText(text).width;if(w>maxWidth)c.font=weight+' '+(px*maxWidth/w).toFixed(2)+'px '+face;
+ c.fillText(text,x,y,maxWidth)
+}
+function stroke(x1,y1,x2,y2,color,opacity=1){
+ c.save();c.globalAlpha=opacity;c.strokeStyle=color;c.lineWidth=2;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.restore()
+}
+function star(x,y,r,col){
+ c.save();c.translate(x,y);c.fillStyle=col;c.beginPath();c.moveTo(0,-r);
+ for(let j=0;j<4;j++){c.quadraticCurveTo(0,0,r*.8,0);c.rotate(Math.PI/2);c.lineTo(0,-r)}
+ c.closePath();c.fill();c.restore()
+}
+function draw(t,guest,theme){
+ const [base,middle,accent,bright,pattern,detail]=palettes[theme];
+ c.clearRect(0,0,1080,1440);c.globalAlpha=1;const grad=c.createLinearGradient(0,0,820,1440);grad.addColorStop(0,base);grad.addColorStop(.58,middle);grad.addColorStop(1,base);c.fillStyle=grad;c.fillRect(0,0,1080,1440);
+ c.save();c.strokeStyle=accent;c.lineWidth=2;c.globalAlpha=.65;c.strokeRect(35,35,1010,1370);c.restore();
+ label(t.host,83,117,35,531,zhSans,bright,550,'left');label('I N V I T A T I O N',997,116,22,350,zhSans,bright,550,'right');
+ stroke(83,157,997,157,detail,.62);
+ c.save();c.translate(540,532);
+ for(let i=0;i<48;i++){
+  const v=i/47;
+  c.lineWidth=2.1;c.strokeStyle=i%6?accent:bright;c.globalAlpha=.24+.37*v;
+  c.beginPath();c.ellipse(0,0,401-86*v,132+160*v,(v-.5)*Math.PI*.88,0,2*Math.PI);c.stroke();
+ }
+ c.restore();
+ for(const a of [[129,301,33],[940,710,32],[187,730,14],[903,300,14],[540,230,25],[540,826,20]])star(...a,bright);
+ const chars=[...t.event],name=ui!=='en'&&chars.length<=6?chars.join(' '):t.event;
+ label(name,540,570,122,830,zhSerif,bright,700);
+ label(words[0][column],540,927,30,585,zhSans,detail,550);
+ label(guest,540,1043,88,872,zhSerif,bright,650);
+ stroke(83,1113,997,1113,detail,.7);
+ const date=t.date.split('-').join('  /  '),dow='日一二三四五六'[new Date(t.date+'T12:00:00').getDay()]||'';
+ label(date,83,1201,51,556,'Georgia,serif',bright,500,'left');
+ label((ui==='zh'?'周'+dow:ui==='ja'?'日月火水木金土'[new Date(t.date+'T12:00:00').getDay()]+'曜日':['SUN','MON','TUE','WED','THU','FRI','SAT'][new Date(t.date+'T12:00:00').getDay()])+'   '+t.time,997,1200,43,315,zhSans,bright,500,'right');
+ label(t.place,540,1313,45,886,zhSans,bright,530);
+}
+function valid(t,ns){
+ if(!t.event||!t.host||!t.place||!t.date||!t.time||!e('date').validity.valid||!e('time').validity.valid)return words[2][column];
+ if(!ns.length)return words[3][column];
+ if(ns.length>30)return words[4][column];
+ if(ns.some(n=>[...n].length>24))return words[5][column];
+ return '';
+}
+function update(){
+ const t=data(),ns=guests(t.names);at=Math.max(0,Math.min(at,ns.length-1));const msg=valid(t,ns);
+ e('error').hidden=!msg;e('error').textContent=msg;e('progress').textContent='';
+ e('count').textContent=String(ns.length?at+1:0).padStart(2,'0')+' / '+String(ns.length).padStart(2,'0');
+ e('prev').disabled=working||at===0;e('next').disabled=working||at>=ns.length-1;
+ e('save').disabled=e('batch').disabled=working||!!msg;e('batch').textContent=ui==='en'?'ZIP · '+ns.length+' PNG':ui==='ja'?ns.length+' 枚を ZIP 保存':'打包下载 '+ns.length+' 张 · ZIP';
+ Array.from(e('themes').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===palette));
+ const guest=ns[at]||words[1][column];
+ draw(t,guest,palette);e('view').alt=t.event+' · '+guest+' · '+t.date;
+ const v=++revision;
+ canvas.toBlob(blob=>{if(!blob||v!==revision)return;const prev=lastUrl;lastUrl=URL.createObjectURL(blob);e('view').src=lastUrl;if(prev)URL.revokeObjectURL(prev)},'image/png');
+}
+function png(){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('PNG export')),'image/png'))}
+function download(blob,file){
+ const url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=file;document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+function slug(v){return v.replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g,'_').replace(/[. ]+$/g,'').slice(0,55)||'Guest'}
+function filename(i,n){return String(i+1).padStart(2,'0')+'-'+slug(n)+'.png'}
+const crcTable=Uint32Array.from({length:256},(_,x)=>{for(let bit=0;bit<8;bit++)x=(x&1)?(0xedb88320^(x>>>1)):(x>>>1);return x>>>0});
+function checksum(bytes){let c=0xffffffff;for(const x of bytes)c=crcTable[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function zipStore(files){
+ const local=[],catalog=[],utf8=new TextEncoder();let offset=0,centralSize=0;
+ const word=(v,p,x)=>v.setUint16(p,x,true),dword=(v,p,x)=>v.setUint32(p,x,true);
+ const now=new Date(),date=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate(),time=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1);
+ for(const f of files){
+  const name=utf8.encode(f.name),len=f.bytes.length,crc=checksum(f.bytes);
+  const header=new DataView(new ArrayBuffer(30)),directory=new DataView(new ArrayBuffer(46));
+  dword(header,0,0x04034b50);word(header,4,20);word(header,6,0x0800);word(header,10,time);word(header,12,date);
+  dword(header,14,crc);dword(header,18,len);dword(header,22,len);word(header,26,name.length);
+  dword(directory,0,0x02014b50);word(directory,4,20);new Uint8Array(directory.buffer,6,26).set(new Uint8Array(header.buffer,4));dword(directory,42,offset);
+  local.push(header.buffer,name,f.bytes);catalog.push(directory.buffer,name);offset+=30+name.length+len;centralSize+=46+name.length;
+ }
+ const end=new DataView(new ArrayBuffer(22));dword(end,0,0x06054b50);word(end,8,files.length);word(end,10,files.length);dword(end,12,centralSize);dword(end,16,offset);
+ return new Blob([...local,...catalog,end.buffer],{type:'application/zip'});
+}
+async function save(batch){
+ if(working)return;const t=data(),ns=guests(t.names);if(valid(t,ns))return;
+ const theme=palette,selected=at;working=true;e('form').querySelectorAll('input,button,textarea').forEach(x=>x.disabled=true);e('next').disabled=e('prev').disabled=e('reset').disabled=true;
+ let result='';try{
+ if(!batch){draw(t,ns[selected],theme);download(await png(),filename(selected,ns[selected]))}
+ else{
+ const files=[];for(let i=0;i<ns.length;i++){
+ e('progress').textContent=words[6][column]+(i+1)+' / '+ns.length;draw(t,ns[i],theme);
+ const img=await png();files.push({name:filename(i,ns[i]),bytes:new Uint8Array(await img.arrayBuffer())})
+ }download(zipStore(files),words[7][column]+slug(t.event)+'-'+ns.length+'.zip');
+ }
+ result=words[8][column]
+ }catch{result=words[9][column]}
+ finally{working=false;e('form').querySelectorAll('input,button,textarea').forEach(x=>x.disabled=false);e('reset').disabled=false;update();e('progress').textContent=result}
+}
+e('form').addEventListener('input',ev=>{if(ev.target.id==='names'){const cursor=ev.target.selectionStart;at=Math.max(0,guests(ev.target.value.slice(0,cursor)).length-1)}update()});
+e('form').onsubmit=ev=>ev.preventDefault();
+Array.from(e('themes').children).forEach((b,i)=>b.onclick=()=>{palette=i;update()});
+e('prev').onclick=()=>{at--;update()};e('next').onclick=()=>{at++;update()};e('reset').onclick=()=>{e('form').reset();at=0;palette=0;update()};
+e('save').onclick=()=>save(false);e('batch').onclick=()=>save(true);
+update();
+</script></body></html>

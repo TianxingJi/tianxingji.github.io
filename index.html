@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f9f9f6">
+<meta name="description" content="Tianxing Ji, software developer in Osaka, Japan. Try interactive web apps, a parcel weight check, and a pathfinding demo. Background in computer graphics and applied AI.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tianxing Ji — Software developer in Osaka">
+<meta property="og:description" content="Five projects in web development, data and computer graphics. Explore the demos in your browser.">
+<meta property="og:image" content="https://tianxingji.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://tianxingji.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tianxingji.github.io/">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="portfolio.css">
+<title>Tianxing Ji — Software developer in Osaka</title>
+<script src="forms.js" defer></script>
+<script src="projects.js" defer></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true"><defs>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></symbol>
+  <symbol id="rotate" viewBox="0 0 24 24"><path d="M5 4v5h5M5.7 8.3A8 8 0 1 1 4.3 14"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></symbol>
+</defs></svg>
+<a href="#work" class="skip" data-i="skip">Skip to projects</a>
+<div class="page">
+<header class="nav">
+  <a href="#top" class="wordmark" aria-label="Tianxing Ji"><img src="mark.svg" width="40" height="40" alt=""><b>Tianxing Ji</b></a>
+  <nav aria-label="Main"><a href="#work" data-i="work">Work</a><a href="#about" data-i="about">About</a>
+  <a class="navContact" href="https://contra.com/tianxing_ji_xorphfit/work" target="_blank" rel="noopener noreferrer">Contra <svg class="ic"><use href="#external"/></svg></a></nav>
+  <div id="languages" role="group" aria-label="Language · 语言 · 言語">
+    <button data-lang="en" lang="en" aria-pressed="true">EN</button><button data-lang="zh" lang="zh" aria-pressed="false">中文</button><button data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
+  </div>
+</header>
+<main>
+<section class="hero" aria-labelledby="name">
+ <div class="heroText">
+    <div class="meta location"><span class="pin"></span><span data-i="place">Osaka, Japan</span></div>
+    <h1 id="name">Tianxing Ji<span>.</span></h1>
+    <p class="role" data-i="role">Software developer</p>
+    <p class="intro" data-i="intro">I build web apps that make everyday work easier. I also explore computer graphics through games and simulations.</p>
+    <div class="cta"><a class="primary" href="#work"><span data-i="select">Explore projects</span><svg class="ic"><use href="#down"/></svg></a>
+     <a class="txt" href="https://github.com/TianxingJi" target="_blank" rel="noopener noreferrer">GitHub <svg class="ic"><use href="#external"/></svg></a></div>
+ </div>
+ <figure class="formStudy">
+   <div class="shape">
+     <canvas width="820" height="680" tabindex="0" id="sculpture" aria-label="3D curve. Drag or use arrow keys to rotate." aria-describedby="rotateHelp"></canvas>
+     <noscript><img src="trefoil.webp" width="820" height="680" alt="A ribbed blue trefoil curve rendered in 3D."></noscript>
+   </div>
+   <figcaption><div><span class="meta" id="shapeN">01 / 03</span><strong id="shapeName" aria-live="polite">Trefoil</strong></div>
+   <span id="rotateHelp" data-i="drag">Drag to rotate</span>
+   <div class="navArrows"><button id="prevShape" aria-label="Previous shape"><svg class="ic reverse"><use href="#next"/></svg></button><button id="nextShape" aria-label="Next shape"><svg class="ic"><use href="#next"/></svg></button></div>
+   </figcaption>
+ </figure>
+</section>
+<section id="work" aria-labelledby="workTitle">
+ <div class="sectionHead"><h2 id="workTitle" data-i="selected">Selected work</h2>
+  <div class="filters" role="group" aria-label="Projects">
+   <button data-filter="all" data-i="all" aria-pressed="true">All</button>
+   <button data-filter="web" data-i="apps" aria-pressed="false">Web apps</button>
+   <button data-filter="data" data-i="data" aria-pressed="false">Data</button>
+   <button data-filter="graphics" data-i="graphics" aria-pressed="false">Graphics</button>
+  </div>
+ </div>
+ <div class="projects">
+  <article data-group="web" id="pricing">
+    <a class="visual pricing openApp" href="quote.html" aria-label="Open quote calculator">
+      <div class="stageHeading"><span>FOLDA<span class="accent">.</span></span><span class="meta" data-i="pack">Packaging</span></div>
+      <img src="pack.svg" class="product" width="540" height="390" alt="">
+      <div class="miniReceipt"><div><small><span data-i="boxes">500 mailers</span> · CNY</small><b>¥1,240.00</b></div><svg class="ic"><use href="#external"/></svg></div>
+    </a>
+    <div class="caption"><p class="meta">01 &nbsp;/&nbsp; JavaScript · SVG</p>
+    <h3><a class="openApp" href="quote.html"><span data-i="qTitle">Packaging quote calculator</span><svg class="ic"><use href="#external"/></svg></a></h3>
+    <p data-i="qText">Why can 500 boxes cost less than 499? Change the quantity, see the volume discount and print an itemized quote.</p>
+    <a class="action openApp" href="quote.html"><span data-i="tryQuote">Try the calculator</span><svg class="ic"><use href="#next"/></svg></a></div>
+  </article>
+  <article data-group="web" id="invitations">
+    <a class="visual invitations openApp" href="invitations.html" aria-label="Open invitation generator">
+      <div class="stageHeading"><span data-i="stationery">Invitation studio</span><span class="meta">PNG / ZIP</span></div>
+      <div class="invSet"><img src="indigo.webp" width="540" height="720" alt=""><img src="cerise.webp" width="540" height="720" alt=""></div>
+    </a>
+    <div class="caption"><p class="meta">02 &nbsp;/&nbsp; Canvas · JavaScript</p>
+    <h3><a class="openApp" href="invitations.html"><span data-i="iTitle">Personalized invitations</span><svg class="ic"><use href="#external"/></svg></a></h3>
+    <p data-i="iText">Paste a sample list and export up to 30 individual invitations. Each file gets a number so two people can share a name.</p>
+    <a class="action openApp" href="invitations.html"><span data-i="tryInvite">Make a sample card</span><svg class="ic"><use href="#next"/></svg></a></div>
+  </article>
+  <article data-group="data" id="parcels">
+    <div class="parcelStudy">
+      <div><p class="meta">03 &nbsp;/&nbsp; Python · Excel</p><h3 data-i="pTitle">Parcel weight checks</h3>
+        <p data-i="pText">How far can a parcel stray from its expected weight? Adjust the tolerance and see which scans need review.</p>
+        <div class="tolRow"><label for="tolerance" data-i="tol">Tolerance</label><output id="weight" for="tolerance">±25 g</output><button id="resetTolerance" aria-label="Reset tolerance"><svg class="ic"><use href="#rotate"/></svg></button></div>
+        <input type="range" min="0" max="60" value="25" step="1" id="tolerance">
+        <div class="rangeEnds"><span>0 g</span><span>60 g</span></div>
+      </div>
+      <div class="viz">
+        <div class="vizCount" role="status"><b id="review">13</b><span data-i="toReview">of 120 scans need review</span></div>
+        <div id="cells" aria-hidden="true"></div>
+        <ul class="key"><li><b id="goodN">107</b> <span data-i="good">in range</span></li><li><b id="dataN">7</b> <span data-i="bad">data issues</span></li><li><b id="overN">6</b> <span data-i="over">to reweigh</span></li></ul>
+      </div>
+    </div>
+    <div class="parcelFoot"><p data-i="pNote">AI-assisted example with synthetic data. Net weight excludes packaging.</p>
+    <a class="action" href="parcel-checks.pdf" target="_blank" rel="noopener"><span data-i="readNote">Read the analysis (PDF)</span><svg class="ic"><use href="#external"/></svg></a></div>
+  </article>
+  <article data-group="web" id="study">
+    <div class="visual study">
+       <div class="stageHeading"><span>StudyChick</span><span class="meta" data-i="flash">Flashcard preview</span></div>
+       <button class="studyCard" id="flipCard" aria-pressed="false"><span id="cardL">EN</span><b id="cardWord">revisit</b><span class="cardCtl"><span data-i="flip">Flip card</span><svg class="ic"><use href="#rotate"/></svg></span></button>
+    </div>
+    <div class="caption"><p class="meta">04 &nbsp;/&nbsp; Python · SQLite · JavaScript</p>
+    <h3>StudyChick</h3>
+    <p data-i="sText">I built this invite-only app for my English students to review shared decks offline. I tested media imports across six Anki packages with 17,426 cards.</p>
+    <button class="action" id="studyDetail" aria-expanded="false" aria-controls="detail"><span data-i="notes">How it works</span><span class="toggleMark" aria-hidden="true">+</span></button>
+    <p id="detail" hidden data-i="studyDetail">The teacher shares a deck through the browser. The learner reviews it without a connection and syncs progress later. I tested offline reopening and progress retention in Chromium and WebKit.</p></div>
+  </article>
+  <article data-group="graphics" id="engine">
+    <div class="visual routeStudy">
+      <div class="stageHeading"><span data-i="routeTitle">Pathfinding</span><button id="routeReset"><svg class="ic"><use href="#rotate"/></svg><span data-i="reset">Reset</span></button></div>
+      <div id="board" role="group" aria-label="Pathfinding grid"></div>
+      <div class="routeFoot"><span data-i="tap">Tap a tile to move a wall</span><span id="steps" aria-live="polite"></span></div>
+    </div>
+    <div class="caption"><p class="meta">05 &nbsp;/&nbsp; Java · A*</p>
+    <h3><a href="https://github.com/TianxingJi/2d-game-engines-2024-TianxingJi" target="_blank" rel="noopener noreferrer"><span data-i="eTitle">A reusable 2D game engine</span><svg class="ic"><use href="#external"/></svg></a></h3>
+    <p data-i="eText">I built movement, collision and pathfinding components for game prototypes at Brown. The browser sketch above demonstrates how A* finds a route.</p>
+    <a class="action" href="https://github.com/TianxingJi/2d-game-engines-2024-TianxingJi" target="_blank" rel="noopener noreferrer"><span data-i="source">View Java source</span><svg class="ic"><use href="#external"/></svg></a></div>
+  </article>
+ </div>
+ <p class="attribution" data-i="attribution">The first three projects are AI-assisted demos using fictional data. StudyChick is my own app. The game engine was coursework at Brown.</p>
+</section>
+<section id="about" aria-labelledby="profile"><h2 id="profile" data-i="about">About</h2>
+ <div class="bio">
+  <p data-i="bio">I’m a software developer in Osaka. I earned my Sc.M. in Computer Science at Brown University, where I explored procedural and neural methods for generating 3D shapes.</p>
+  <p data-i="bio2">I work with Python, JavaScript, C++ and Java. I’m interested in software roles in Osaka and remote projects across Japan.</p>
+  <div class="more"><a class="txt" href="selected-work.pdf" target="_blank" rel="noopener"><span data-i="portfolio">Portfolio (PDF)</span><svg class="ic"><use href="#external"/></svg></a>
+   <a class="txt" href="https://github.com/TianxingJi/3D-Stable-Fluids" target="_blank" rel="noopener noreferrer"><span data-i="fluids">3D fluid simulation</span><svg class="ic"><use href="#external"/></svg></a></div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="footerLine"><div><p data-i="connect">Project inquiries</p><a class="connect" target="_blank" href="https://contra.com/tianxing_ji_xorphfit/work" rel="noopener noreferrer">Contra <svg class="ic"><use href="#external"/></svg></a></div>
+ <a href="#top" class="topLink" aria-label="Back to top"><svg class="ic up"><use href="#down"/></svg></a></div>
+ <div class="colophon"><span>© 2026 Tianxing Ji</span><a href="https://github.com/TianxingJi" rel="noopener noreferrer" target="_blank">GitHub <svg class="ic"><use href="#external"/></svg></a>
+  <a href="https://github.com/TianxingJi/tianxingji.github.io" target="_blank" rel="noopener noreferrer"><span data-i="pageSrc">Site source</span><svg class="ic"><use href="#external"/></svg></a></div>
+</footer></div>
+</body></html>
