@@ -10,7 +10,7 @@ const translations={
   pTitle:'包裹重量核对',pText:'实测重量和预期重量相差多少才值得复称？调整允许的误差，看看哪些记录需要检查。',tol:'允许误差',resetWeight:'恢复到 25 克',toReview:'条待复查，共 120 条',good:'条正常',bad:'条数据异常',over:'条待复称',pNote:'使用 AI 辅助制作的模拟数据案例。净重不含包装。',readNote:'查看英文分析（PDF）',
   flash:'卡片预览',flip:'翻面',sText:'我为英语学员开发了这款邀请制应用，方便他们离线复习共享卡组。我用 6 份 Anki 卡组、共 17,426 张卡片验证了媒体导入。',notes:'工作原理',studyDetail:'老师通过浏览器分享卡组。学员可以离线复习，联网后再同步进度。我在 Chromium 和 WebKit 上测试了离线重开和进度保留。',
   routeTitle:'路径搜索',tap:'点击格子添加或移除障碍',reset:'重置',distance:n=>n+' 步',blocked:'无可用路径',grid:'寻路演示。按方向键移动，空格键切换障碍。',row:'行',col:'列',wall:'障碍',free:'空地',start:'起点',end:'终点',eTitle:'可复用的 2D 游戏引擎',eText:'在布朗大学，我为游戏原型编写了移动、碰撞和寻路组件。上面的网页演示可以让你试试 A* 算法如何绕开障碍。',source:'查看 Java 源码',
-  bio:'我是一名住在大阪的软件开发者，拥有布朗大学计算机科学硕士学位。在校期间，我研究了以程序化方法和神经网络生成三维形状。',bio2:'我用 Python、JavaScript、C++ 和 Java 开发，关注大阪的开发岗位以及在日本可远程参与的项目。',portfolio:'英文作品集（PDF）',fluids:'三维流体模拟',connect:'项目合作',pageSrc:'网站源码',back:'回到顶部',title:'Tianxing Ji · 大阪软件开发者'
+  bio:'我是一名住在大阪的软件开发者，拥有布朗大学计算机科学硕士学位。在校期间，我研究了以程序化方法和神经网络生成三维形状。',bio2:'我用 Python、JavaScript、C++ 和 Java 开发，关注大阪的开发岗位以及在日本可远程参与的项目。',portfolio:'软件作品集（英文 PDF）',graphicsPdf:'图形学作品集（英文 PDF）',fluids:'三维流体模拟',connect:'项目合作',pageSrc:'网站源码',back:'回到顶部',title:'Tianxing Ji · 大阪软件开发者'
  },
  ja:{
   skip:'制作実績へ',work:'制作実績',about:'プロフィール',place:'大阪、日本',role:'ソフトウェアエンジニア',intro:'見積もりや招待状の作成など、日々の作業を楽にするWebツールを開発しています。ゲーム制作やシミュレーションを通じて、CGの研究にも取り組んできました。',select:'作品を見る',drag:'ドラッグで回転',shapes:['三葉結び目','波形の輪','四つ葉の輪'],rotate:'立体曲線。ドラッグまたは矢印キーで回転します。',prev:'前の形',next:'次の形',
@@ -19,11 +19,41 @@ const translations={
   pTitle:'荷物の重量チェック',pText:'実測値が想定重量からどれくらいずれたら再計量が必要でしょうか。許容差を変えて、要確認の件数を比べてみてください。',tol:'許容差',resetWeight:'25グラムに戻す',toReview:'件が要確認（全120件）',good:'件は正常',bad:'件はデータ不備',over:'件は再計量',pNote:'AIを活用した架空データの例です。梱包材の重さは含みません。',readNote:'分析資料を見る（英語版PDF）',
   flash:'単語カードの例',flip:'裏返す',sText:'英語の受講生が共有教材をオフラインで復習できる招待制アプリです。6個のAnkiパッケージ、計17,426枚のカードでメディアの取り込みを検証しました。',notes:'仕組みを見る',studyDetail:'講師がブラウザ上で教材を共有し、学習者はオフラインで復習した後に進捗を同期します。ChromiumとWebKitで、オフラインでの再起動と進捗の保持をテストしました。',
   routeTitle:'経路探索',tap:'マスを押して壁を追加・削除',reset:'リセット',distance:n=>n+' 歩',blocked:'経路なし',grid:'経路探索デモ。矢印キーで移動し、スペースで壁を切り替えます。',row:'行',col:'列',wall:'壁',free:'空き',start:'スタート',end:'ゴール',eTitle:'再利用可能な2Dゲームエンジン',eText:'ブラウン大学でゲーム制作に使う移動、衝突判定、経路探索の機能を開発しました。上の図では、A*アルゴリズムが障害物を避ける様子を試せます。',source:'Javaのコードを見る',
-  bio:'大阪在住のソフトウェアエンジニアです。米国ブラウン大学でコンピュータサイエンスの修士号を取得し、手続き型の手法やニューラルネットワークを使った3D形状生成を研究しました。',bio2:'主にPython、JavaScript、C++、Javaを使っています。大阪での勤務や、日本国内からフルリモートで参加できる開発案件に関心があります。',portfolio:'作品集（英語版PDF）',fluids:'3D流体シミュレーション',connect:'プロジェクトのご相談',pageSrc:'サイトのソース',back:'ページ上部へ',title:'Tianxing Ji｜大阪のソフトウェアエンジニア'
+  bio:'大阪在住のソフトウェアエンジニアです。米国ブラウン大学でコンピュータサイエンスの修士号を取得し、手続き型の手法やニューラルネットワークを使った3D形状生成を研究しました。',bio2:'主にPython、JavaScript、C++、Javaを使っています。大阪での勤務や、日本国内からフルリモートで参加できる開発案件に関心があります。',portfolio:'ソフトウェア（英語PDF）',graphicsPdf:'CG作品集（英語PDF）',fluids:'3D流体シミュレーション',connect:'プロジェクトのご相談',pageSrc:'サイトのソース',back:'ページ上部へ',title:'Tianxing Ji｜大阪のソフトウェアエンジニア'
  }
 };
-translations.zh.attribution='前三项是 AI 辅助制作的演示，使用虚构数据。StudyChick 是我的个人项目，游戏引擎是我在布朗大学的课程作品。';
-translations.ja.attribution='最初の3件はAIを活用した架空データによるデモです。StudyChickは個人で開発し、ゲームエンジンはブラウン大学の授業で制作しました。';
+Object.assign(translations.en,{title:'Tianxing Ji — Graphics & web developer in Osaka'});
+Object.assign(translations.zh,{
+ title:'Tianxing Ji｜图形与网页开发 · 大阪',role:'图形与网页开发者',
+ hook:'我用代码做交互工具和模拟。你可以在 ',bridge:' 里生成一棵树，也可以在 ',afterLab:' 里改变烟雾的流向。',
+ select:'查看全部作品',services:'服务',graphics:'图形学',
+ treeText:'我在团队项目里实现了三维分枝解释器和飘雪效果。试着改变分枝角度，或者隐藏树叶，观察每一段枝干。',
+ treeAction:'生成一棵树',original:'团队原作',
+ fluidText:'我在三维流体项目中实现了移动障碍物，并解决了移动后的残影问题。在这个二维演示里，你可以让方块穿过两股烟雾。',
+ fluidAction:'移动方块',
+ motionText:'96 片薄板首尾相接，沿着圆环翻转。转动视角、拖动时间轴，给三件动态雕塑切换材质，保存喜欢的一帧。',motionAction:'体验动态雕塑',
+ styleText:'想留下最喜欢的夹克，试试别的搭配？在这款穿搭原型里，你可以锁定单品、并排对比两套造型，把搭配保存在本机。',styleAction:'试着搭配',
+ attribution:'Toon Tree 和 3D Stable Fluids 是布朗大学的团队项目，本站为这两个项目另做了网页互动版。部分网页演示使用示例数据和 AI 辅助制作的素材。StudyChick 是我的个人应用。',
+ scope:'两个基础套餐均为 3 天交付，含 1 次修改。',service0:'手机报价器',scope0:'把 1 条计价规则和最多 3 项输入做成手机上能直接使用的报价工具。',price0:'Contra 上 US$125 起',
+ service1:'批量邀请函生成器',scope1:'使用 1 个模板和一份名单，每批最多生成 30 张个性化邀请函。',price1:'Contra 上 US$95 起',
+ bio:'我住在大阪，毕业于布朗大学计算机科学硕士项目。在布朗，我探索了如何用程序化方法和神经网络生成三维形状。',
+ bio2:'我常用 C++、JavaScript、Python 和 Java 做图形实验、网页工具和学习软件。我正在寻找大阪的开发岗位，也接受日本全国远程项目。',allSource:'我的 GitHub'
+});
+Object.assign(translations.ja,{
+ title:'Tianxing Ji｜大阪のCG・Webエンジニア',role:'CG・Webエンジニア',
+ hook:'Webツールやシミュレーションを開発しています。',bridge:' で木を育てたり、',afterLab:' で煙の流れを変えたりしてみてください。',
+ select:'作品一覧を見る',services:'制作メニュー',graphics:'CG',
+ treeText:'3Dの枝分かれを生成するインタプリタと雪の表現を担当しました。枝の角度を変えたり、葉を隠して幹と枝の構造を観察したりできます。',
+ treeAction:'木を育てる',original:'元のプロジェクト',
+ fluidText:'3D流体のチーム開発で、移動する障害物と残像の対策を担当しました。2D版では、二つの煙の流れを横切るようにブロックを動かせます。',
+ fluidAction:'ブロックを動かす',
+ motionText:'96枚のフィンがリングに沿って反転します。3つの立体を好きな角度から眺め、素材や時間を変えて静止画を保存できます。',motionAction:'動きを試す',
+ styleText:'お気に入りのジャケットを残して、ほかのアイテムを入れ替える試作アプリです。二つのコーデを並べて比較し、端末に保存できます。',styleAction:'コーデを試す',
+ attribution:'Toon Treeと3D Stable Fluidsはブラウン大学のチーム制作です。このサイト用にブラウザ版のデモを新しく作りました。一部のWebデモにはサンプルデータやAIを活用した素材を使用しています。StudyChickは個人開発のアプリです。',
+ scope:'どちらも納期は3日で、修正1回を含みます。',service0:'スマホ向け見積もり計算ツール',scope0:'計算ルール1件と入力項目3つまでに対応する、スマートフォン向けの見積もりツールを制作します。',price0:'ContraでUS$125から',
+ service1:'招待状の一括作成ツール',scope1:'1種類のテンプレートと名簿から、宛名入りの招待状を1回に最大30枚作成できます。',price1:'ContraでUS$95から',
+ bio2:'C++、JavaScript、Python、JavaでCGの実験やWebツール、学習アプリの開発に取り組んでいます。大阪で勤務できる仕事や、日本国内からフルリモートで参加できる案件を探しています。',allSource:'GitHubを見る'
+});
 const $=id=>document.getElementById(id), all=sel=>Array.from(document.querySelectorAll(sel));
 const nodes=all('[data-i]');for(const el of nodes)translations.en[el.dataset.i]=el.textContent;
 const languages=['en','ja','zh'];
@@ -37,6 +67,11 @@ function applyLocale(){
  for(const el of all('[data-lang]'))el.setAttribute('aria-pressed',el.dataset.lang===lang);
  for(const el of all('a.openApp'))el.href=el.getAttribute('href').split('?')[0]+'?lang='+lang;
  for(const [s,k] of Object.entries({'#sculpture':'rotate','#prevShape':'prev','#nextShape':'next','a.pricing':'box','a.invitations':'invite','#resetTolerance':'resetWeight','#board':'grid','.topLink':'back'}))document.querySelector(s).setAttribute('aria-label',t(k));
+ for(const a of all('a[data-scene]'))a.href='graphics.html?scene='+a.dataset.scene+'&lang='+lang;
+ for(const [id,k] of Object.entries({'toon-tree':'tree','unstable-fluids':'fluid',kinetic:'motion',outfit:'style'})){
+  const el=$(id);
+  el.querySelector('a.cover').setAttribute('aria-label',el.querySelector('h3').textContent+' · '+t(k+'Action'));
+ }
  showFormName();displayCard();route();
 }
 for(const button of all('[data-lang]'))button.onclick=()=>{

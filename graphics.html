@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9f9f6">
+<meta name="description" content="Grow a branching 3D tree or move an obstacle through a smoke simulation. Two interactive browser studies by Tianxing Ji, based on team projects at Brown.">
+<meta property="og:title" content="Toon Tree &amp; Unstable Fluids · Tianxing Ji">
+<meta property="og:description" content="Two graphics experiments you can control in a browser. See the original C++ projects and the work behind the simulation.">
+<meta property="og:image" content="https://tianxingji.github.io/graphics-cover.png">
+<meta property="og:image:alt" content="Interactive studies of a procedural tree and smoke flowing around a square.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tianxingji.github.io/graphics.html">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="portfolio.css?v=graphics1">
+<link rel="stylesheet" href="lab.css">
+<title>Toon Tree &amp; Unstable Fluids · Tianxing Ji</title>
+<script src="grove.js" defer></script>
+<script src="flow.js" defer></script>
+<script src="lab.js" defer></script>
+</head>
+<body class="lab">
+<svg class="symbols" aria-hidden="true"><defs>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></symbol>
+  <symbol id="rotate" viewBox="0 0 24 24"><path d="M5 4v5h5M5.7 8.3A8 8 0 1 1 4.3 14"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></symbol>
+</defs></svg>
+
+<a href="#experiment" class="skip" data-label="skip">Skip to the experiment</a>
+<div class="page">
+<header class="nav">
+  <a class="wordmark" data-home href="./"><img src="mark.svg" width="37" height="37" alt=""><b>Tianxing Ji</b></a>
+  <a class="back" data-work href="./#work"><svg class="ic reverse" aria-hidden="true"><use href="#next"/></svg><span data-label="back">All projects</span></a>
+  <div id="languages" role="group" aria-label="Language · 语言 · 言語">
+    <button data-lang="en" lang="en" aria-pressed="true">EN</button><button data-lang="zh" lang="zh" aria-pressed="false">中文</button><button data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
+  </div>
+
+</header>
+<main>
+  <div class="labHead">
+    <p class="meta"><span class="pin"></span><span data-label="label">Interactive graphics</span></p>
+    <nav class="switches" aria-label="Projects">
+      <a href="graphics.html?scene=tree" data-scene="tree" aria-current="page">Toon Tree</a>
+      <a href="graphics.html?scene=fluid" data-scene="fluid">Unstable Fluids</a>
+    </nav>
+  </div>
+  <article id="experiment">
+    <div class="stage">
+      <div id="window">
+        <img id="poster" src="toon-tree.webp" alt="" width="1200" height="800">
+        <canvas id="display" width="960" height="640" tabindex="0" aria-labelledby="title" aria-describedby="help"></canvas>
+        <canvas id="weather" aria-hidden="true"></canvas>
+      </div>
+      <div class="transport">
+        <button id="play" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path id="playIcon" d="M6 4 19 12 6 20Z"/></svg><span data-label="motion">Play</span></button>
+        <span class="meter" id="meter"></span>
+        <button id="reset" type="button"><svg class="ic" aria-hidden="true"><use href="#rotate"/></svg><span data-label="reset">Reset</span></button>
+      </div>
+    </div>
+    <div class="panel">
+      <p class="meta" id="chapter">01 / 02 &nbsp; · &nbsp; 3D L-system</p>
+      <h1 id="title">Toon Tree</h1>
+      <p id="lead" data-label="intro">Change a branching rule and watch a canopy take shape.</p>
+      <div id="treeTools" class="tune">
+        <div class="slider"><label for="depth" data-label="depth">Growth steps</label><output for="depth" id="depthOut">3</output>
+          <input type="range" min="1" max="4" value="3" id="depth" step="1"></div>
+        <div class="slider"><label for="angle" data-label="angle">Branch angle</label><output for="angle" id="angleOut">41°</output>
+          <input type="range" min="17" max="58" value="41" id="angle" step="1"></div>
+        <div class="choices" role="group" aria-labelledby="season">
+          <span id="season" data-label="season">Season</span>
+          <button data-season="bloom" aria-pressed="false"><i></i><span data-label="spring">Spring</span></button>
+          <button data-season="ember" aria-pressed="true"><i></i><span data-label="autumn">Autumn</span></button>
+          <button data-season="frost" aria-pressed="false"><i></i><span data-label="snow">Snow</span></button>
+        </div>
+        <label class="toggle" for="bare"><input type="checkbox" id="bare"><span data-label="bare">Show branches only</span></label>
+      </div>
+      <div id="fluidTools" class="tune" hidden>
+        <div class="slider"><label for="curl" data-label="curl">Swirl</label><output for="curl" id="curlOut">57%</output>
+          <input type="range" min="0" max="100" step="1" value="57" id="curl"></div>
+        <div class="choices" role="group" aria-labelledby="field">
+          <span id="field" data-label="field">View</span>
+          <button data-view="ink" aria-pressed="true"><span data-label="density">Smoke</span></button>
+          <button data-view="curl" aria-pressed="false"><span data-label="vorticity">Vorticity</span></button>
+        </div>
+        <label class="toggle" for="jets"><input type="checkbox" id="jets" checked><span data-label="jets">Feed both jets</span></label>
+        <p class="fieldNote" data-label="fieldNote">The two colors track separate jets of smoke.</p>
+      </div>
+      <p id="help" data-label="help">Drag to orbit, or focus the tree and use the arrow keys.</p>
+    </div>
+  </article>
+  <div class="explain">
+    <section><h2 data-label="mine">My part in the original</h2>
+      <p id="credit" data-label="contribution">I implemented the 3D L-system interpreter, the transforms for the branches and the snow effect.</p>
+      <p class="small" data-label="team"></p>
+      <a id="repo" class="action" href="https://github.com/TianxingJi/Toon-Tree" rel="noopener noreferrer" target="_blank"><span data-label="source">Original project</span><svg class="ic"><use href="#external"/></svg></a>
+    </section>
+    <section><h2 data-label="how">In this browser study</h2>
+      <p id="method" data-label="method">Start with FFX. Each step replaces X with a branching pattern. The brackets save and restore a position in space.</p>
+      <p class="small" data-label="test"></p>
+      <a id="evidence" class="action" href="https://github.com/TianxingJi/Toon-Tree/blob/main/src/realtimelsystem.cpp" target="_blank" rel="noopener noreferrer"><span data-label="evidence">C++ interpreter</span><svg class="ic"><use href="#external"/></svg></a>
+    </section>
+  </div>
+  <noscript><p>Enable JavaScript to try the live models. <a href="https://github.com/TianxingJi/3D-Stable-Fluids#examples">View the original fluid project</a></p></noscript>
+  <footer><a class="txt" data-work href="./#work"><svg class="ic reverse"><use href="#next"/></svg><span data-label="back">All projects</span></a>
+    <a class="txt" href="graphics.pdf" target="_blank" rel="noopener"><span data-label="pdf">Graphics (PDF)</span> <svg class="ic"><use href="#external"/></svg></a>
+  </footer>
+</main></div>
+</body></html>

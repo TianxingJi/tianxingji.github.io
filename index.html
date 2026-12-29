@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f9f9f6">
-<meta name="description" content="Tianxing Ji, software developer in Osaka, Japan. Try interactive web apps, a parcel weight check, and a pathfinding demo. Background in computer graphics and applied AI.">
+<meta name="description" content="Tianxing Ji, graphics and web developer in Osaka. Try Toon Tree, Unstable Fluids, kinetic sculptures and web tools in your browser.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tianxing Ji — Software developer in Osaka">
-<meta property="og:description" content="Five projects in web development, data and computer graphics. Explore the demos in your browser.">
-<meta property="og:image" content="https://tianxingji.github.io/preview.png">
+<meta property="og:title" content="Tianxing Ji — Graphics &amp; web developer in Osaka">
+<meta property="og:description" content="Grow a 3D tree, move an obstacle through smoke and explore nine projects in graphics, web development and data.">
+<meta property="og:image" content="https://tianxingji.github.io/preview.png?v=graphics1">
+<meta property="og:image:alt" content="Tianxing Ji’s interactive autumn tree and fluid simulation.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://tianxingji.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://tianxingji.github.io/">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
-<link rel="stylesheet" href="portfolio.css">
-<title>Tianxing Ji — Software developer in Osaka</title>
+<link rel="stylesheet" href="portfolio.css?v=graphics1">
+<title>Tianxing Ji — Graphics &amp; web developer in Osaka</title>
 <script src="forms.js" defer></script>
-<script src="projects.js" defer></script>
+<script src="projects.js?v=graphics1" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true"><defs>
@@ -32,7 +33,7 @@
 <div class="page">
 <header class="nav">
   <a href="#top" class="wordmark" aria-label="Tianxing Ji"><img src="mark.svg" width="40" height="40" alt=""><b>Tianxing Ji</b></a>
-  <nav aria-label="Main"><a href="#work" data-i="work">Work</a><a href="#about" data-i="about">About</a>
+  <nav aria-label="Main"><a href="#work" data-i="work">Work</a><a href="#services" data-i="services">Services</a><a href="#about" data-i="about">About</a>
   <a class="navContact" href="https://contra.com/tianxing_ji_xorphfit/work" target="_blank" rel="noopener noreferrer">Contra <svg class="ic"><use href="#external"/></svg></a></nav>
   <div id="languages" role="group" aria-label="Language · 语言 · 言語">
     <button data-lang="en" lang="en" aria-pressed="true">EN</button><button data-lang="zh" lang="zh" aria-pressed="false">中文</button><button data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
@@ -43,9 +44,9 @@
  <div class="heroText">
     <div class="meta location"><span class="pin"></span><span data-i="place">Osaka, Japan</span></div>
     <h1 id="name">Tianxing Ji<span>.</span></h1>
-    <p class="role" data-i="role">Software developer</p>
-    <p class="intro" data-i="intro">I build web apps that make everyday work easier. I also explore computer graphics through games and simulations.</p>
-    <div class="cta"><a class="primary" href="#work"><span data-i="select">Explore projects</span><svg class="ic"><use href="#down"/></svg></a>
+    <p class="role" data-i="role">Graphics &amp; web developer</p>
+    <p class="intro"><span data-i="hook">I build interactive tools and simulations. Grow a canopy in </span><a data-scene="tree" href="graphics.html?scene=tree">Toon Tree</a><span data-i="bridge"> or steer the smoke in </span><a data-scene="fluid" href="graphics.html?scene=fluid">Unstable Fluids</a><span data-i="afterLab">.</span></p>
+    <div class="cta"><a class="primary" href="#work"><span data-i="select">Explore all work</span><svg class="ic"><use href="#down"/></svg></a>
      <a class="txt" href="https://github.com/TianxingJi" target="_blank" rel="noopener noreferrer">GitHub <svg class="ic"><use href="#external"/></svg></a></div>
  </div>
  <figure class="formStudy">
@@ -69,13 +70,27 @@
   </div>
  </div>
  <div class="projects">
+  <article data-group="graphics" id="toon-tree">
+    <a class="visual cover toon-treeTile" data-scene="tree" href="graphics.html?scene=tree" aria-label="Grow a tree"><img src="toon-tree.webp" width="1200" height="800" alt="" decoding="async" ><span class="circleJump"><svg class="ic" aria-hidden="true"><use href="#external"/></svg></span></a>
+    <div class="caption"><p class="meta">01 &nbsp;/&nbsp; 3D · L-system · OpenGL</p>
+    <h3><a data-scene="tree" href="graphics.html?scene=tree">Toon Tree<svg class="ic" aria-hidden="true"><use href="#external"/></svg></a></h3>
+    <p data-i="treeText">I wrote the 3D L-system interpreter and snow effect for this team project. In the browser, change a single angle or strip the tree back to its branches.</p>
+    <div class="actions"><a class="action" data-scene="tree" href="graphics.html?scene=tree"><span data-i="treeAction">Grow a tree</span><svg class="ic" aria-hidden="true"><use href="#next"/></svg></a><a class="origin" href="https://github.com/TianxingJi/Toon-Tree" target="_blank" rel="noopener noreferrer"><span data-i="original">Original project</span><svg class="ic" aria-hidden="true"><use href="#external"/></svg></a></div></div>
+  </article>
+  <article data-group="graphics" id="unstable-fluids">
+    <a class="visual cover unstable-fluidsTile" data-scene="fluid" href="graphics.html?scene=fluid" aria-label="Move the block"><img src="unstable-fluids.webp" width="1200" height="800" alt="" decoding="async" ><span class="circleJump"><svg class="ic" aria-hidden="true"><use href="#external"/></svg></span></a>
+    <div class="caption"><p class="meta">02 &nbsp;/&nbsp; C++ · Stable Fluids</p>
+    <h3><a data-scene="fluid" href="graphics.html?scene=fluid">Unstable Fluids<svg class="ic" aria-hidden="true"><use href="#external"/></svg></a></h3>
+    <p data-i="fluidText">I built moving obstacles for our 3D simulator and eliminated the ghost trails left as they moved. Slide a block through two jets in this 2D study.</p>
+    <div class="actions"><a class="action" data-scene="fluid" href="graphics.html?scene=fluid"><span data-i="fluidAction">Move the block</span><svg class="ic" aria-hidden="true"><use href="#next"/></svg></a><a class="origin" href="https://github.com/TianxingJi/3D-Stable-Fluids#examples" target="_blank" rel="noopener noreferrer"><span data-i="original">Original project</span><svg class="ic" aria-hidden="true"><use href="#external"/></svg></a></div></div>
+  </article>
   <article data-group="web" id="pricing">
     <a class="visual pricing openApp" href="quote.html" aria-label="Open quote calculator">
       <div class="stageHeading"><span>FOLDA<span class="accent">.</span></span><span class="meta" data-i="pack">Packaging</span></div>
       <img src="pack.svg" class="product" width="540" height="390" alt="">
       <div class="miniReceipt"><div><small><span data-i="boxes">500 mailers</span> · CNY</small><b>¥1,240.00</b></div><svg class="ic"><use href="#external"/></svg></div>
     </a>
-    <div class="caption"><p class="meta">01 &nbsp;/&nbsp; JavaScript · SVG</p>
+    <div class="caption"><p class="meta">03 &nbsp;/&nbsp; JavaScript · SVG</p>
     <h3><a class="openApp" href="quote.html"><span data-i="qTitle">Packaging quote calculator</span><svg class="ic"><use href="#external"/></svg></a></h3>
     <p data-i="qText">Why can 500 boxes cost less than 499? Change the quantity, see the volume discount and print an itemized quote.</p>
     <a class="action openApp" href="quote.html"><span data-i="tryQuote">Try the calculator</span><svg class="ic"><use href="#next"/></svg></a></div>
@@ -85,14 +100,28 @@
       <div class="stageHeading"><span data-i="stationery">Invitation studio</span><span class="meta">PNG / ZIP</span></div>
       <div class="invSet"><img src="indigo.webp" width="540" height="720" alt=""><img src="cerise.webp" width="540" height="720" alt=""></div>
     </a>
-    <div class="caption"><p class="meta">02 &nbsp;/&nbsp; Canvas · JavaScript</p>
+    <div class="caption"><p class="meta">04 &nbsp;/&nbsp; Canvas · JavaScript</p>
     <h3><a class="openApp" href="invitations.html"><span data-i="iTitle">Personalized invitations</span><svg class="ic"><use href="#external"/></svg></a></h3>
     <p data-i="iText">Paste a sample list and export up to 30 individual invitations. Each file gets a number so two people can share a name.</p>
     <a class="action openApp" href="invitations.html"><span data-i="tryInvite">Make a sample card</span><svg class="ic"><use href="#next"/></svg></a></div>
   </article>
+  <article data-group="graphics" id="kinetic">
+    <a class="visual cover kineticTile" href="motion.html" aria-label="Play with motion"><img src="kinetic.webp" width="1200" height="800" alt="" decoding="async" loading="lazy"><span class="circleJump"><svg class="ic" aria-hidden="true"><use href="#external"/></svg></span></a>
+    <div class="caption"><p class="meta">05 &nbsp;/&nbsp; WebGL · GLSL · EN</p>
+    <h3><a href="motion.html">Kinetic studies<svg class="ic" aria-hidden="true"><use href="#external"/></svg></a></h3>
+    <p data-i="motionText">A ring of 96 fins turns inside out. Scrub through the loop, orbit three sculptures and save a still in one of four finishes.</p>
+    <div class="actions"><a class="action" href="motion.html"><span data-i="motionAction">Play with motion</span><svg class="ic" aria-hidden="true"><use href="#next"/></svg></a></div></div>
+  </article>
+  <article data-group="web" id="outfit">
+    <a class="visual cover outfitTile" href="outfit.html" aria-label="Style an outfit"><div aria-hidden="true" class="look"><div class="lookType">The Outfit Edit<small>01 &nbsp; / &nbsp; Workday</small></div><span class="piece p0" style="aspect-ratio:296/360"><img src="wardrobe.png" alt="" width="887" height="1774" style="left:0%;top:-25%" loading="lazy" decoding="async"></span><span class="piece p1" style="aspect-ratio:296/455"><img src="wardrobe.png" alt="" width="887" height="1774" style="left:0%;top:-118.24175824175825%" loading="lazy" decoding="async"></span><span class="piece p2" style="aspect-ratio:296/205"><img src="wardrobe.png" alt="" width="887" height="1774" style="left:0%;top:-539.0243902439024%" loading="lazy" decoding="async"></span><span class="piece p3" style="aspect-ratio:296/345"><img src="wardrobe.png" alt="" width="887" height="1774" style="left:0%;top:-408.69565217391306%" loading="lazy" decoding="async"></span></div><span class="circleJump"><svg class="ic" aria-hidden="true"><use href="#external"/></svg></span></a>
+    <div class="caption"><p class="meta">06 &nbsp;/&nbsp; JavaScript · CSS · EN</p>
+    <h3><a href="outfit.html">The Outfit Edit<svg class="ic" aria-hidden="true"><use href="#external"/></svg></a></h3>
+    <p data-i="styleText">Keep a favorite jacket and swap the rest. This styling prototype lets you pin individual pieces, compare looks and save combinations on your device.</p>
+    <div class="actions"><a class="action" href="outfit.html"><span data-i="styleAction">Style an outfit</span><svg class="ic" aria-hidden="true"><use href="#next"/></svg></a></div></div>
+  </article>
   <article data-group="data" id="parcels">
     <div class="parcelStudy">
-      <div><p class="meta">03 &nbsp;/&nbsp; Python · Excel</p><h3 data-i="pTitle">Parcel weight checks</h3>
+      <div><p class="meta">07 &nbsp;/&nbsp; Python · Excel</p><h3 data-i="pTitle">Parcel weight checks</h3>
         <p data-i="pText">How far can a parcel stray from its expected weight? Adjust the tolerance and see which scans need review.</p>
         <div class="tolRow"><label for="tolerance" data-i="tol">Tolerance</label><output id="weight" for="tolerance">±25 g</output><button id="resetTolerance" aria-label="Reset tolerance"><svg class="ic"><use href="#rotate"/></svg></button></div>
         <input type="range" min="0" max="60" value="25" step="1" id="tolerance">
@@ -112,7 +141,7 @@
        <div class="stageHeading"><span>StudyChick</span><span class="meta" data-i="flash">Flashcard preview</span></div>
        <button class="studyCard" id="flipCard" aria-pressed="false"><span id="cardL">EN</span><b id="cardWord">revisit</b><span class="cardCtl"><span data-i="flip">Flip card</span><svg class="ic"><use href="#rotate"/></svg></span></button>
     </div>
-    <div class="caption"><p class="meta">04 &nbsp;/&nbsp; Python · SQLite · JavaScript</p>
+    <div class="caption"><p class="meta">08 &nbsp;/&nbsp; Python · SQLite · JavaScript</p>
     <h3>StudyChick</h3>
     <p data-i="sText">I built this invite-only app for my English students to review shared decks offline. I tested media imports across six Anki packages with 17,426 cards.</p>
     <button class="action" id="studyDetail" aria-expanded="false" aria-controls="detail"><span data-i="notes">How it works</span><span class="toggleMark" aria-hidden="true">+</span></button>
@@ -124,20 +153,25 @@
       <div id="board" role="group" aria-label="Pathfinding grid"></div>
       <div class="routeFoot"><span data-i="tap">Tap a tile to move a wall</span><span id="steps" aria-live="polite"></span></div>
     </div>
-    <div class="caption"><p class="meta">05 &nbsp;/&nbsp; Java · A*</p>
+    <div class="caption"><p class="meta">09 &nbsp;/&nbsp; Java · A*</p>
     <h3><a href="https://github.com/TianxingJi/2d-game-engines-2024-TianxingJi" target="_blank" rel="noopener noreferrer"><span data-i="eTitle">A reusable 2D game engine</span><svg class="ic"><use href="#external"/></svg></a></h3>
     <p data-i="eText">I built movement, collision and pathfinding components for game prototypes at Brown. The browser sketch above demonstrates how A* finds a route.</p>
     <a class="action" href="https://github.com/TianxingJi/2d-game-engines-2024-TianxingJi" target="_blank" rel="noopener noreferrer"><span data-i="source">View Java source</span><svg class="ic"><use href="#external"/></svg></a></div>
   </article>
  </div>
- <p class="attribution" data-i="attribution">The first three projects are AI-assisted demos using fictional data. StudyChick is my own app. The game engine was coursework at Brown.</p>
+ <p class="attribution" data-i="attribution">Toon Tree and 3D Stable Fluids were team projects at Brown. The interactive versions here are new browser studies. Some web demos use sample data and AI-assisted artwork. StudyChick is my own app.</p>
+</section>
+<section id="services" aria-labelledby="serviceTitle"><div><h2 id="serviceTitle" data-i="services">Services</h2><p data-i="scope">Both packages include a three-day turnaround and one revision.</p></div>
+<article><h3 data-i="service0">Mobile quote calculator</h3><p data-i="scope0">Turn one pricing rule and up to three inputs into a phone-friendly calculator.</p><a href="https://contra.com/s/gqXqZZqs-custom-mobile-quote-calculator-from-your-excel-pricing-rules" target="_blank" rel="noopener noreferrer" class="action"><span data-i="price0">From US$125 on Contra</span><svg class="ic" aria-hidden="true"><use href="#external"/></svg></a></article>
+<article><h3 data-i="service1">Invitation generator</h3><p data-i="scope1">Turn one template and a guest list into up to 30 personalized invitations per batch.</p><a href="https://contra.com/s/MWW2E2Oo-custom-invitation-generator-with-personalized-png-and-zip-export" target="_blank" rel="noopener noreferrer" class="action"><span data-i="price1">From US$95 on Contra</span><svg class="ic" aria-hidden="true"><use href="#external"/></svg></a></article>
 </section>
 <section id="about" aria-labelledby="profile"><h2 id="profile" data-i="about">About</h2>
  <div class="bio">
-  <p data-i="bio">I’m a software developer in Osaka. I earned my Sc.M. in Computer Science at Brown University, where I explored procedural and neural methods for generating 3D shapes.</p>
-  <p data-i="bio2">I work with Python, JavaScript, C++ and Java. I’m interested in software roles in Osaka and remote projects across Japan.</p>
-  <div class="more"><a class="txt" href="selected-work.pdf" target="_blank" rel="noopener"><span data-i="portfolio">Portfolio (PDF)</span><svg class="ic"><use href="#external"/></svg></a>
-   <a class="txt" href="https://github.com/TianxingJi/3D-Stable-Fluids" target="_blank" rel="noopener noreferrer"><span data-i="fluids">3D fluid simulation</span><svg class="ic"><use href="#external"/></svg></a></div>
+  <p data-i="bio">I’m a developer in Osaka. At Brown University, I earned my Sc.M. in Computer Science and explored procedural and neural methods for generating 3D shapes.</p>
+  <p data-i="bio2">I use C++, JavaScript, Python and Java to build graphics experiments, web tools and learning software. I’m open to roles in Osaka and remote work across Japan.</p>
+  <div class="more"><a class="txt" href="graphics.pdf" target="_blank" rel="noopener"><span data-i="graphicsPdf">Graphics (PDF)</span><svg class="ic"><use href="#external"/></svg></a>
+   <a class="txt" href="selected-work.pdf" target="_blank" rel="noopener"><span data-i="portfolio">Software (PDF)</span><svg class="ic"><use href="#external"/></svg></a>
+   <a class="txt" href="https://github.com/TianxingJi" target="_blank" rel="noopener noreferrer"><span data-i="allSource">My GitHub</span><svg class="ic"><use href="#external"/></svg></a></div>
  </div>
 </section>
 </main>
