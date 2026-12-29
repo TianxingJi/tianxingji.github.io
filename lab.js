@@ -4,7 +4,7 @@
  const labels={
   en:{
    pdf:'Graphics (PDF)',skip:'Skip to the experiment',back:'All projects',label:'Interactive graphics',reset:'Reset',play:'Play',pause:'Pause',
-   depth:'Growth steps',angle:'Branch angle',season:'Season',spring:'Spring',autumn:'Autumn',snow:'Snow',bare:'Show branches only',
+   depth:'Growth steps',angle:'Branch angle',season:'Season',spring:'Spring',autumn:'Autumn',snow:'Snow',bare:'Show branches only',mesh:'Wireframe',triangles:n=>n.toLocaleString('en')+' triangles',
    curl:'Swirl strength',field:'View',density:'Smoke',vorticity:'Vorticity',jets:'Feed both jets',
    inkNote:'Blue and orange mark the two sources. The colors mix as the plumes meet.',
    curlNote:'Color shows which way the flow turns. Orange is clockwise and blue is counterclockwise.',
@@ -17,7 +17,7 @@
     team:'Ikenna Ihenatu worked on toon shading and design. Qingyuan Lin handled depth of field.',
     source:'Toon Tree on GitHub',
     method:'Start with FFX. At every step, each X expands into six shoots. Brackets save a branch point and return to it, so the next shoot grows in a different direction.',
-    test:'Hide the leaves and switch from step 2 to 3. The two trunk segments stay in place as the shoots multiply from 36 to 216. The browser version adds taper, a wider crown and seasonal colors.',
+    test:'Hide the leaves and switch from step 2 to 3. The two trunk segments stay in place as the shoots multiply from 36 to 216. Switch on Wireframe to see the triangles in the tree and island. Copy the page address to share your view.',
     evidence:'Read the original C++ interpreter'
    },
    fluid:{
@@ -34,7 +34,7 @@
   },
   zh:{
    pdf:'图形学作品集（英文 PDF）',skip:'跳到互动区',back:'全部作品',label:'交互图形实验',reset:'重置',play:'播放',pause:'暂停',
-   depth:'迭代次数',angle:'分枝角度',season:'季节',spring:'春樱',autumn:'秋枫',snow:'冬雪',bare:'只看枝干',
+   depth:'迭代次数',angle:'分枝角度',season:'季节',spring:'春樱',autumn:'秋枫',snow:'冬雪',bare:'只看枝干',mesh:'显示线框',triangles:n=>n.toLocaleString('zh')+' 个三角面',
    curl:'旋涡强度',field:'显示方式',density:'烟雾',vorticity:'涡量',jets:'持续释放烟雾',
    inkNote:'蓝色和橙色分别标记两股烟雾。两股烟相遇时，颜色会混合。',curlNote:'颜色表示局部旋转的方向。橙色为顺时针，蓝色为逆时针。',
    mine:'我在原项目中的工作',how:'这个网页版怎么运作',count:n=>n.toLocaleString('zh')+' 段枝干',
@@ -46,7 +46,7 @@
     team:'Ikenna Ihenatu 负责卡通渲染与设计，Qingyuan Lin 负责景深效果。',
     source:'查看 Toon Tree 原项目',
     method:'从 FFX 开始，每次迭代会把每个 X 展开成六段新枝。左括号保存当前的位置和方向，右括号回到分叉点，让下一根枝条朝另一个方向生长。',
-    test:'勾选「只看枝干」，把迭代次数从 2 改成 3。树干仍有两段，树枝从 36 段增加到 216 段。网页演示还加入了枝干渐细、树冠展宽和季节配色。',
+    test:'勾选「只看枝干」，把迭代次数从 2 改成 3。树干仍有两段，树枝从 36 段增加到 216 段。勾选「显示线框」可以看到树和浮岛的三角面。复制地址栏里的链接，就能分享你选的视角和参数。',
     evidence:'阅读原版 C++ 解释器'
    },
    fluid:{
@@ -63,7 +63,7 @@
   },
   ja:{
    pdf:'CG作品集（英語PDF）',skip:'デモに移動',back:'作品一覧',label:'インタラクティブCG',reset:'リセット',play:'再生',pause:'一時停止',
-   depth:'反復回数',angle:'枝分かれの角度',season:'季節',spring:'桜',autumn:'紅葉',snow:'雪',bare:'幹と枝だけを表示',
+   depth:'反復回数',angle:'枝分かれの角度',season:'季節',spring:'桜',autumn:'紅葉',snow:'雪',bare:'幹と枝だけを表示',mesh:'ワイヤーフレーム',triangles:n=>'三角形 '+n.toLocaleString('ja')+' 枚',
    curl:'渦の強さ',field:'表示',density:'煙',vorticity:'渦度',jets:'煙を出し続ける',
    inkNote:'青とオレンジは煙の発生源を示します。二つの流れが合流すると色が混ざります。',curlNote:'色は回転の向きを表します。オレンジは時計回り、青は反時計回りです。',
    mine:'チーム開発での担当',how:'ブラウザ版の仕組み',count:n=>'枝と幹 '+n.toLocaleString('ja')+' 本',
@@ -75,7 +75,7 @@
     team:'トゥーンシェーディングとデザインはIkenna Ihenatu、被写界深度の表現はQingyuan Linが担当しました。',
     source:'Toon Treeのリポジトリ',
     method:'初期の文字列はFFXです。反復のたびに各Xが6本の枝に展開されます。左の角括弧で現在の位置と向きを保存し、右の角括弧で分岐点に戻ります。',
-    test:'「幹と枝だけを表示」にして反復回数を2から3に変えると、幹は2本のまま、枝は36本から216本に増えます。ブラウザ版では枝の太さや樹冠の広がり、季節ごとの色も調整しました。',
+    test:'「幹と枝だけを表示」にして反復回数を2から3に変えると、幹を構成する2つの部分はそのままで、枝は36本から216本に増えます。「ワイヤーフレーム」を選ぶと木と浮島の三角形を確認できます。ページのURLで視点や設定を共有できます。',
     evidence:'元のC++実装を見る'
    },
    fluid:{
@@ -111,8 +111,41 @@
    $('repo').href='https://github.com/TianxingJi/3D-Stable-Fluids';
    $('evidence').href=$('repo').href+'#examples';
  }
+ // Only accept known choices and finite, bounded numeric settings.
+ function setting(k,def,lo,hi,integer=false){
+   const a=query.get(k);
+   if(a==null||a.length>20||! /^-?\d+(?:\.\d+)?$/.test(a))return def;
+   const n=Number(a);
+   return n>=lo&&n<=hi&&(!integer||Number.isInteger(n))?n:def;
+ }
+ if(tree){
+   yaw=setting('yaw',1.62,-6.284,6.284);
+   tilt=setting('tilt',.12,-.24,.74);
+   $('depth').value=setting('step',3,1,4,true);
+   $('angle').value=setting('angle',41,17,58,true);
+   $('bare').checked=query.get('bare')==='1';
+   $('mesh').checked=query.get('mesh')==='1';
+   if(['bloom','ember','frost'].includes(query.get('season')))season=query.get('season');
+ }else{
+   $('curl').value=setting('curl',57,0,100,true);
+   $('jets').checked=query.get('jets')!=='0';
+   view=query.get('view')==='curl'?'curl':'ink';
+ }
+ function shareState(){
+   const u=new URL(location.href);
+   const set=(k,val,def)=>val===def?u.searchParams.delete(k):u.searchParams.set(k,val);
+   if(tree){
+     set('mesh',+$('mesh').checked,0);set('bare',+$('bare').checked,0);
+     set('step',+$('depth').value,3);set('angle',+$('angle').value,41);set('season',season,'ember');
+     set('yaw',+((yaw%(2*Math.PI)).toFixed(3)),1.62);set('tilt',+tilt.toFixed(3),.12);
+   }else{
+     set('view',view,'ink');set('curl',+$('curl').value,57);set('jets',+$('jets').checked,1);
+   }
+   if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{}
+ }
  function meter(){
-   $('meter').textContent=tree?labels[lang].count(model?model.count:218):state.w+' × '+state.h;
+   if(!tree){$('meter').textContent=state.w+' × '+state.h;return}
+   $('meter').textContent=$('mesh').checked&&model?labels[lang].triangles(model.faces.length):labels[lang].count(model?model.count:218);
  }
  function playback(){
    $('playIcon').setAttribute('d',running?'M6 4h4v16H6zM14 4h4v16h-4z':'M6 4 19 12 6 20Z');
@@ -136,6 +169,7 @@
    options();meter();playback();
  }
  function options(){
+   $('window').classList.toggle('mesh',tree&&$('mesh').checked);
    $('depthOut').textContent=$('depth').value;
    $('angleOut').textContent=$('angle').value+'°';
    $('curlOut').textContent=$('curl').value+'%';
@@ -161,7 +195,7 @@
        model=Grove.build({season,angle:+$('angle').value,depth:+$('depth').value,leaf:!$('bare').checked});
        dirty=false;meter();
      }
-     Grove.paint(ctx,model,{yaw,tilt,atmosphere:false});
+     Grove.paint(ctx,model,{yaw,tilt,atmosphere:false,wire:$('mesh').checked});
      size(overlay,Math.min(960,target));weather();
    }else{
      size(offscreen,Math.min(504,canvas.width));
@@ -211,10 +245,10 @@
    else{state.reset();state.step();state.step()}
  }
  function reset(){
-   $('depth').value=3;$('angle').value=41;$('bare').checked=false;
+   $('depth').value=3;$('angle').value=41;$('bare').checked=false;$('mesh').checked=false;
    $('curl').value=57;$('jets').checked=true;
    view='ink';season='ember';yaw=1.62;tilt=.12;weatherTime=0;dirty=true;
-   restore();options();request();wake();
+   restore();options();shareState();request();wake();
  }
  for(const el of all('[data-lang]'))el.onclick=()=>{
    lang=el.dataset.lang;translate();
@@ -222,14 +256,16 @@
    try{history.replaceState(null,'',u)}catch{}
  };
  for(const el of all('[data-season]'))el.onclick=()=>{
-   season=el.dataset.season;dirty=true;options();request();
+   season=el.dataset.season;dirty=true;options();shareState();request();
  };
  for(const el of all('[data-view]'))el.onclick=()=>{
-   view=el.dataset.view;options();request();
+   view=el.dataset.view;options();shareState();request();
  };
  for(const id of ['angle','depth','bare'])$(id).oninput=()=>{
    dirty=true;options();request(id==='angle');
  };
+ $('mesh').oninput=()=>{options();meter();request()};
+ for(const id of ['angle','depth','bare','mesh','curl','jets'])$(id).onchange=shareState;
  $('curl').oninput=options;
  $('reset').onclick=reset;$('play').onclick=()=>play(!running);
  function pointer(e){
@@ -254,8 +290,9 @@
    gesture.x=x;gesture.y=y;
  };
  canvas.onlostpointercapture=e=>{
-   if(gesture&&e.pointerId===gesture.id){gesture=null;request()}
+   if(gesture&&e.pointerId===gesture.id){gesture=null;if(tree)shareState();request()}
  };
+ canvas.onkeyup=e=>{if(tree&&e.key.startsWith('Arrow'))shareState()};
  canvas.onkeydown=e=>{
    if(e.key===' '){e.preventDefault();play(!running);return}
    const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];

@@ -16,11 +16,11 @@
 <link rel="canonical" href="https://tianxingji.github.io/graphics.html">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <link rel="stylesheet" href="portfolio.css?v=graphics1">
-<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="lab.css?v=mesh1">
 <title>Toon Tree &amp; Unstable Fluids · Tianxing Ji</title>
-<script src="grove.js" defer></script>
+<script src="grove.js?v=mesh1" defer></script>
 <script src="flow.js" defer></script>
-<script src="lab.js" defer></script>
+<script src="lab.js?v=mesh1" defer></script>
 </head>
 <body class="lab">
 <svg class="symbols" aria-hidden="true"><defs>
@@ -77,7 +77,10 @@
           <button data-season="ember" aria-pressed="true"><i></i><span data-label="autumn">Autumn</span></button>
           <button data-season="frost" aria-pressed="false"><i></i><span data-label="snow">Snow</span></button>
         </div>
-        <label class="toggle" for="bare"><input type="checkbox" id="bare"><span data-label="bare">Show branches only</span></label>
+        <div class="modelOptions">
+          <label class="toggle" for="bare"><input type="checkbox" id="bare"><span data-label="bare">Show branches only</span></label>
+          <label class="toggle" for="mesh"><input type="checkbox" id="mesh"><span data-label="mesh">Wireframe</span></label>
+        </div>
       </div>
       <div id="fluidTools" class="tune" hidden>
         <div class="slider"><label for="curl" data-label="curl">Swirl</label><output for="curl" id="curlOut">57%</output>

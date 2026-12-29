@@ -178,7 +178,8 @@ const Grove=(()=>{
       ...mul(v,-pixels),h*.5+pixels*dot(v,center),...mul(dir,pixels),-pixels*dot(dir,center)];
     return m;
   }
-  function raster(scene,m,Z,w,h,pix){
+  function raster(scene,m,Z,w,h,pix,wire=false){
+    const stroke=max(.57,min(1.85,h/585));
     for(let j=0;j<scene.faces.length;j++){
       const Q=scene.faces[j],A=Q[0],B=Q[1],C=Q[2];
       const ax=A[0]*m[0]+A[1]*m[1]+A[2]*m[2]+m[3],ay=A[0]*m[4]+A[1]*m[5]+A[2]*m[6]+m[7];
@@ -193,6 +194,15 @@ const Grove=(()=>{
       const bz=B[0]*m[8]+B[1]*m[9]+B[2]*m[10]+m[11]-az,cz=C[0]*m[8]+C[1]*m[9]+C[2]*m[10]+m[11]-az;
       const det=1/crossZ,da=cy*det,db=-by*det;
       const color=Q[3];
+      // Convert barycentric weights to distances from the projected edges.
+      // Only the nearest triangle contributes, including at branch crossings.
+      let hA,hB,hC;
+      if(wire){
+        const area2=abs(crossZ);
+        hA=area2/sqrt(cx*cx+cy*cy);
+        hB=area2/sqrt(bx*bx+by*by);
+        hC=area2/sqrt((bx-cx)**2+(by-cy)**2);
+      }
       for(let y=y0;y<=y1;y++){
         let a=((x0-ax)*cy-(y-ay)*cx)*det,b=((y-ay)*bx-(x0-ax)*by)*det;
         for(let x=x0,q=y*w+x0;x<=x1;x++,q++,a+=da,b+=db){
@@ -202,7 +212,16 @@ const Grove=(()=>{
           Z[q]=z;
           if(!pix)continue;
           const i=q*4;
-          pix[i]=color[0];pix[i+1]=color[1];pix[i+2]=color[2];pix[i+3]=255;
+          if(wire){
+            const d=min(a*hA,b*hB,(1-a-b)*hC);
+            const line=max(0,min(1,1-d/stroke))*(.33+.67*min(1,min(hA,hB,hC)/(2*stroke)));
+            pix[i]=9+color[0]*.09+line*126;
+            pix[i+1]=25+color[1]*.16+line*183;
+            pix[i+2]=53+color[2]*.22+line*177;
+          }else{
+            pix[i]=color[0];pix[i+1]=color[1];pix[i+2]=color[2];
+          }
+          pix[i+3]=255;
         }
       }
     }
@@ -281,24 +300,30 @@ const Grove=(()=>{
     }
     ctx.restore();
   }
-  function paint(ctx,scene,{yaw=1.62,tilt=.12,zoom=1,atmosphere=true}={}){
+  function paint(ctx,scene,{yaw=1.62,tilt=.12,zoom=1,atmosphere=true,wire=false}={}){
     const {width:w,height:h}=ctx.canvas;
     const {aim,hi,lo}=scene;
     const dir=[sin(yaw)*cos(tilt),sin(tilt),cos(yaw)*cos(tilt)];
     const size=max(hi[1],3.5)+1.6,span=max(5,hi[0]-lo[0],hi[2]-lo[2]);
     const k=min(.885*h/size,.88*w/span)*zoom;
     const m=camera(dir,aim,k,w,h);
-    if(!scene.lightMap){
+    if(!wire&&!scene.lightMap){
       const R=640,t=camera(scene.sun,aim,.82*R/max(span,size),R,R);
       const map=new Float32Array(R*R).fill(-1e8);
       raster(scene,t,map,R,R);
       scene.lightMap={Z:map,matrix:t,size:R};
     }
-    sky(ctx,w,h,scene,yaw);
+    if(wire){
+      ctx.save();
+      const gradient=ctx.createLinearGradient(0,0,0,h);
+      gradient.addColorStop(0,'#080d1f');gradient.addColorStop(1,'#101d32');
+      ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);ctx.restore();
+    }else sky(ctx,w,h,scene,yaw);
     const pixels=ctx.getImageData(0,0,w,h);
     const Z=new Float32Array(w*h).fill(-1e8);
-    raster(scene,m,Z,w,h,pixels.data);
-    lighting(scene,m,k,Z,w,h,pixels.data);ctx.putImageData(pixels,0,0);
+    raster(scene,m,Z,w,h,pixels.data,wire);
+    if(!wire)lighting(scene,m,k,Z,w,h,pixels.data);
+    ctx.putImageData(pixels,0,0);
     if(atmosphere)particles(ctx,w,h,scene.season);
   }
   return {build,grow,paint,particles};

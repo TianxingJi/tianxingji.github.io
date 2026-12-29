@@ -32,6 +32,9 @@
 .choices i{background:#f68ead;width:10px;height:10px;display:block;border-radius:50%;box-shadow:inset 0 0 0 1px #13141712}
 [data-season=ember] i{background:#ed6222}
 [data-season=frost] i{background:#80c9f3}
+.modelOptions{display:flex;gap:3px 20px;align-items:center;flex-wrap:wrap}
+.modelOptions .toggle{min-height:38px}
+#window.mesh #weather{opacity:.35}
 .toggle{gap:10px;align-self:start;cursor:pointer;min-height:33px}
 .toggle input{margin:0;width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
 .lab #help,.fieldNote{font-size:14px;line-height:1.53;color:#565863;font-weight:400;text-wrap:pretty}

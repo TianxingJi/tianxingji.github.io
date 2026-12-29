@@ -6,8 +6,8 @@ Interactive graphics, web tools and data projects by Tianxing Ji, based in Osaka
 
 ## Graphics
 
-- [Toon Tree](https://tianxingji.github.io/graphics.html?scene=tree) · Drag to orbit, change the branching angle or inspect the skeleton. The [original C++ project](https://github.com/TianxingJi/Toon-Tree) was a team effort at Brown. I implemented the 3D L-system interpreter, transforms and snow particles.
-- [Unstable Fluids](https://tianxingji.github.io/graphics.html?scene=fluid) · Move the block through two streams of smoke. The browser experiment isolates a 2D version of the moving boundaries I implemented for [3D Stable Fluids](https://github.com/TianxingJi/3D-Stable-Fluids), a project by the Unstable Fruits team.
+- [Toon Tree](https://tianxingji.github.io/graphics.html?scene=tree) · Drag to orbit, change the branching angle or inspect the skeleton. [Wireframe view](https://tianxingji.github.io/graphics.html?scene=tree&mesh=1) shows the actual triangles in the tree and island. Copy the page URL to share the current model settings and viewpoint. The [original C++ project](https://github.com/TianxingJi/Toon-Tree) was a team effort at Brown. I implemented the 3D L-system interpreter, transforms and snow particles.
+- [Unstable Fluids](https://tianxingji.github.io/graphics.html?scene=fluid) · Move the block through two streams of smoke or [explore the vorticity field](https://tianxingji.github.io/graphics.html?scene=fluid&view=curl). The browser experiment isolates a 2D version of the moving boundaries I implemented for [3D Stable Fluids](https://github.com/TianxingJi/3D-Stable-Fluids), a project by the Unstable Fruits team.
 - [Kinetic studies](https://tianxingji.github.io/motion.html) · Orbit three parametric objects, compare finishes and export a frame.
 
 [Download the graphics portfolio](https://tianxingji.github.io/graphics.pdf) · [Browse the software portfolio](https://tianxingji.github.io/selected-work.pdf)
