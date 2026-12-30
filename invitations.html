@@ -3,7 +3,35 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Invitation Studio · Tianxing Ji</title>
+<meta name="description" content="Preview a personalized invitation, check numbered filenames and save up to 30 PNGs in a ZIP. The sample list stays in your browser.">
+<link rel="canonical" href="https://tianxingji.github.io/invitations.html">
 <style>
+.batchReview{width:100%;margin-top:10px;min-width:0;font-size:13px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 10px}
+.batchReview details{min-width:0;grid-column:1/-1;grid-row:1}
+.batchReview summary{width:max-content;max-width:58%;cursor:pointer;color:#533d35;font-weight:600;line-height:1.45;min-height:36px;padding-block:8px}
+#samples{position:relative;grid-row:1;grid-column:2;align-self:start;min-height:36px;border:1px solid #bfaea1;border-radius:8px;color:#6e3023;background:#f8f4ee;font-size:12px;padding:5px 10px;white-space:nowrap}
+#samples:hover{background:#fffcf7;border-color:#7c5a47}
+.batchReview p{margin:7px 0 0;line-height:1.5;color:#60534c;font-size:12px}
+#zipNames{display:grid;gap:3px;list-style:none;background:#e3dcd1;border-radius:10px;padding:5px;max-height:174px;overflow:auto;overscroll-behavior:contain;margin:9px 0 0}
+#zipNames li{min-width:0}
+#zipNames button{color:#4c3e36;display:block;width:100%;font-weight:500;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.45;overflow-wrap:anywhere;text-align:left;border:1px solid transparent;border-radius:7px;padding:8px}
+#zipNames button:hover{background:#f4ede4}
+#zipNames button[aria-pressed=true]{background:#fffaf1;border-color:#b6a698;color:#6e3023;font-weight:650}
+#zipNames button:focus-visible{outline-offset:-2px}
+@media(max-width:760px){.batchReview{margin-top:-11px}}
+@media(max-width:375px){.batchReview summary{font-size:12px;max-width:52%}#samples{padding:6px}}
+
+.commission{--accent:#a53411;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;border-top:1px solid var(--line,#ccc5ba);padding:24px 0 26px}
+.commission h2{margin:0 0 6px;color:inherit;font:650 clamp(18px,2vw,22px)/1.3 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.commission p{margin:0;max-width:74ch;color:#50574e;font-size:14px;line-height:1.58;text-wrap:pretty}
+.commission a{display:inline-flex;align-items:center;gap:14px;min-height:44px;justify-content:space-between;align-self:center;border-radius:10px;background:#232c23;padding:11px 16px;color:#fff;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.commission a:hover{background:#3e513e}.commission a:focus-visible,summary:focus-visible{outline:3px solid #2972c5;outline-offset:3px}
+.commission a svg{width:15px;height:15px;flex:none}
+.commission .cost{color:var(--accent);display:block;font-size:13px;font-weight:600;margin:6px 0 0;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.commission{grid-template-columns:1fr;gap:13px;padding:20px 0}.commission a{justify-content:center}.commission p{font-size:13px}}
+@media print{.commission{display:none!important}}
+.commission{--accent:#893422}.commission p{color:#5b534a}.commission a{background:#26221f}.commission a:hover{background:#5c382d}
+
 *{box-sizing:border-box}body{margin:0;background:#eeeae3;color:#20201e;font:15px/1.5 'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei',sans-serif}button,input,textarea{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer;font-weight:550}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #6186b9;outline-offset:2px}button,input,textarea,fieldset{border:0;min-width:0;margin:0;padding:0}button{background:none}h1,p{margin:0}[hidden]{display:none!important}.row,header,main,.tools,.brand,.themes,.fieldRow,.caption{display:flex;align-items:center}header,.row,.caption{justify-content:space-between}.page{width:min(1130px,90%);margin:auto}header{height:77px;border-bottom:1px solid #cfcac2}.brand{gap:10px;font-size:22px;font-weight:650;letter-spacing:.02em}.brand small{font:600 10px/1.1 Georgia,serif;letter-spacing:.17em;margin-left:6px;color:#777267}.logo{height:30px;width:30px}.tools{gap:15px;color:#746e64;font-size:13px}.tools button{border-bottom:1px solid #aaa296;padding:0 0 1px}.tools button:hover{color:#161615}main{align-items:flex-start;justify-content:space-between;gap:8%;padding:39px 0 28px}.showcase{width:47%;position:sticky;top:20px}.card{background:#282531;aspect-ratio:3/4;box-shadow:0 20px 35px #36141322,0 2px 7px #230c181a;overflow:hidden}.card img{display:block;width:100%;height:100%;object-fit:contain;-webkit-touch-callout:default;user-select:auto}.caption{font-size:13px;margin-top:18px;color:#635c54}.pagers{display:flex;align-items:center;gap:12px}.pagers button{width:32px;height:32px;border:1px solid #b9b3a9;background:transparent;border-radius:50%;font:21px/1 Arial}.pagers button:enabled:hover{background:#fff8ef}#count{color:#2b2827;font-size:14px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 form{width:45%;padding-top:6px}.kicker{font:650 11px/1.2 Arial;letter-spacing:.19em;color:#943c28}.kicker:before{content:'✳';font-size:16px;margin-right:9px}h1{font-size:clamp(30px,3vw,42px);letter-spacing:-.04em;line-height:1.25;margin:8px 0}p{color:#70685e;font-size:14px}.intro{margin-bottom:26px}.themes{gap:8px}.themes button{flex:1;background:#f9f7f2;border:1px solid #d2cdc3;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 3px;font-size:14px}.themes i{display:block;width:17px;height:17px;border-radius:50%}.themes button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #27261f;border-color:#27261f}.themes button:hover,input:hover,textarea:hover{border-color:#736c5f}.fieldRow{gap:13px;align-items:flex-start}label,legend{font-size:14px;font-weight:550;display:block}legend{padding:0;margin-bottom:8px;width:100%}label{flex:1;min-width:0;margin-top:17px}input,textarea{display:block;background:#fffcf7;border-radius:8px;padding:11px 14px;border:1px solid #d2cdc3;font-size:16px;font-weight:400;margin-top:7px;width:100%;line-height:1.4}input{height:46px}textarea{resize:vertical;height:103px;min-height:77px}.helper{font-size:12px;font-weight:400;color:#716c60}.actions{display:grid;grid-template-columns:1fr 1.18fr;gap:10px;margin-top:20px}.actions button{border-radius:10px;padding:15px 3px;background:#fffcf7;border:1px solid #282723;display:flex;align-items:center;justify-content:center;gap:7px}.actions button:hover{background:#e0d5c7}.actions .primary{background:#24221f;color:#fff}.actions .primary:hover{background:#4d4036}.foot{color:#655e55;font-size:12px;margin-top:13px}.tip{font-size:14px;color:#9b2813;margin-top:7px}.editing .card{opacity:.6}#progress{font-size:13px;color:#3e5c43;margin-top:7px}.footline{border-top:1px solid #cfcac2;padding:18px 0 25px;font-size:12px;color:#696156;display:flex;justify-content:space-between;gap:10px}
 @media(max-width:980px){main{gap:5%}.showcase{width:46%}form{width:49%}.themes button{font-size:13px;gap:5px}.brand small{display:none}.actions button{font-size:14px}.actions svg{display:none}.intro{margin-bottom:17px}.fieldRow{gap:10px}.page{width:94%}}
@@ -33,11 +61,20 @@ document.querySelector('.backBar a[lang="'+ui+'"]').setAttribute('aria-current',
 <label><span class="row"><span>来宾名单</span><span class="helper" id="hint">每行 1 位，最多 30 位</span></span><textarea id="names" required maxlength="1500" aria-describedby="hint" spellcheck="false">林安
 Emma Chen
 陈小满</textarea></label>
+<div class="batchReview">
+ <details id="zipReview">
+  <summary id="zipTitle"></summary>
+  <p id="zipNote"></p><ol id="zipNames"></ol>
+ </details>
+ <button type="button" id="samples" aria-controls="names" hidden></button>
+</div>
 <p class="tip" id="error" role="alert" hidden></p>
 <div class="actions"><button id="save" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>保存当前 PNG</button><button id="batch" class="primary" type="button">打包下载 3 张 · ZIP</button></div>
 <p id="progress" role="status"></p>
 <p class="foot">图片为 1080 × 1440 像素。名单只在本页处理，刷新后不会主动保留。</p></form>
 </main>
+<aside class="commission" aria-labelledby="commissionTitle"><div><h2 id="commissionTitle">Want invitations in your own design?</h2><p id="commissionText">I turn one template into a tool that generates up to 30 personalized PNGs per batch. A few sample names are enough to get started.</p><span class="cost" id="commissionCost">From US$95 · 3 days · 1 revision</span></div>
+<a href="https://contra.com/s/MWW2E2Oo-custom-invitation-generator-with-personalized-png-and-zip-export" target="_blank" rel="noopener noreferrer"><span id="commissionLink">View service on Contra</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 13 13 3M4 3h9v9"/></svg></a></aside>
 <div class="footline"><span>虚构活动示例 · 不发送邀请，不收集报名。</span><span>PNG &nbsp;/&nbsp; ZIP</span></div>
 </div>
 <script>
@@ -112,9 +149,52 @@ function valid(t,ns){
  if(ns.some(n=>[...n].length>24))return words[5][column];
  return '';
 }
+const listWords={
+ en:['Preview ZIP','Try 30 samples','Back to 3 samples','Each name gets a number, even if it appears twice. Select a file to preview the invitation.','Guest'],
+ zh:['预览压缩包','试用 30 人名单','回到 3 人示例','每行都有独立编号，重名也不会覆盖。点文件名预览邀请函。','来宾'],
+ ja:['ZIPの中身','30名で試す','3名に戻す','同じ名前でも連番が付くので上書きされません。ファイル名を選ぶと招待状を確認できます。','ゲスト']
+}[ui];
+function sampleBatch(shortList,prefix){
+ const base=guests(shortList);
+ return base.concat(Array.from({length:26},(_,i)=>prefix+' '+String(i+4).padStart(2,'0')),base[0]).join('\n')
+}
+const shortList=e('names').defaultValue,fullList=sampleBatch(shortList,listWords[4]);
+function switchList(current){
+ if(current===shortList)return fullList;
+ if(current===fullList)return shortList;
+ return null;
+}
+let lastNames;
+function reviewBatch(ns){
+ const toggle=e('samples'),source=e('names').value,list=e('zipNames');
+ toggle.hidden=switchList(source)===null;
+ toggle.textContent=listWords[source===shortList?1:2];
+ const ok=ns.length>0&&ns.length<=30&&ns.every(n=>[...n].length<=24);
+ e('zipReview').hidden=!ok;
+ if(!ok){list.replaceChildren();lastNames=undefined;return}
+ if(lastNames!==source){
+  e('zipTitle').textContent=listWords[0]+' · '+ns.length;
+  e('zipNote').textContent=listWords[3];
+  list.replaceChildren(...ns.map((name,i)=>{
+   const item=document.createElement('li'),btn=document.createElement('button'),file=document.createElement('bdi');
+   btn.type='button';btn.setAttribute('aria-controls','view');file.textContent=filename(i,name);
+   btn.append(file);btn.onclick=()=>{if(!working){at=i;update()}};
+   item.append(btn);return item
+  }));
+  lastNames=source;list.scrollTop=0;
+ }
+ Array.from(list.children).forEach((row,i)=>row.firstChild.setAttribute('aria-pressed',String(at===i)))
+}
+e('samples').onclick=()=>{
+ const next=switchList(e('names').value);
+ if(working||next===null)return;
+ e('names').value=next;e('names').scrollTop=0;at=0;
+ e('zipReview').open=true;update()
+};
 function update(){
  const t=data(),ns=guests(t.names);at=Math.max(0,Math.min(at,ns.length-1));const msg=valid(t,ns);
  e('error').hidden=!msg;e('error').textContent=msg;e('progress').textContent='';
+ reviewBatch(ns);
  e('count').textContent=String(ns.length?at+1:0).padStart(2,'0')+' / '+String(ns.length).padStart(2,'0');
  e('prev').disabled=working||at===0;e('next').disabled=working||at>=ns.length-1;
  e('save').disabled=e('batch').disabled=working||!!msg;e('batch').textContent=ui==='en'?'ZIP · '+ns.length+' PNG':ui==='ja'?ns.length+' 枚を ZIP 保存':'打包下载 '+ns.length+' 张 · ZIP';
@@ -165,7 +245,14 @@ async function save(batch){
 e('form').addEventListener('input',ev=>{if(ev.target.id==='names'){const cursor=ev.target.selectionStart;at=Math.max(0,guests(ev.target.value.slice(0,cursor)).length-1)}update()});
 e('form').onsubmit=ev=>ev.preventDefault();
 Array.from(e('themes').children).forEach((b,i)=>b.onclick=()=>{palette=i;update()});
-e('prev').onclick=()=>{at--;update()};e('next').onclick=()=>{at++;update()};e('reset').onclick=()=>{e('form').reset();at=0;palette=0;update()};
+e('prev').onclick=()=>{at--;update()};e('next').onclick=()=>{at++;update()};e('reset').onclick=()=>{e('form').reset();e('zipReview').open=false;at=0;palette=0;update()};
 e('save').onclick=()=>save(false);e('batch').onclick=()=>save(true);
 update();
-</script></body></html>
+</script>
+<script>
+{
+ const copy={"ja":["オリジナルの招待状をまとめて作りませんか。","テンプレート1点から、1回に最大30名分の招待状をPNG形式で作成できるツールを制作します。ご相談には架空のお名前で十分です。","95米ドルから · 納期3日 · 修正1回込み","Contraでサービスを見る"],"zh":["想用自己的设计批量做邀请函？","用一份模板做成生成器，每批可导出最多 30 张署名 PNG。沟通需求时，用几个虚构姓名就够了。","US$95 起 · 3 天交付 · 含 1 次修改","在 Contra 查看服务"]}[ui];
+ if(copy)['Title','Text','Cost','Link'].forEach((k,i)=>{document.getElementById('commission'+k).textContent=copy[i]});
+}
+</script>
+</body></html>
