@@ -19,6 +19,7 @@ Interactive graphics, web tools and data projects by Tianxing Ji, based in Osaka
 - [Packaging calculator](https://tianxingji.github.io/quote.html) · Compare a 499-box order with 500 boxes to see how an all-units discount works.
 - [Invitation generator](https://tianxingji.github.io/invitations.html) · Export numbered PNGs in a ZIP file, including two sample guests with the same name.
 - [Framefile](https://tianxingji.github.io/framefile.html) · Compare [two ways to save an ad](https://tianxingji.github.io/framefile.html?task=1) without losing the active filters. The twelve vector illustrations and all data are fictional. This independent prototype was made with AI assistance. Reloading resets the boards.
+- [Evening Shift](https://tianxingji.github.io/evening-shift.html) · Flip the illustrated record between weddings and [brand events](https://tianxingji.github.io/evening-shift.html?side=b). English, Japanese and Chinese are available. This fictional Osaka studio and its artwork are an independent project made with AI assistance. The inquiry preview uses sample options only. It sends no messages, checks no calendars and makes no bookings.
 - [The Outfit Edit](https://tianxingji.github.io/outfit.html) · Pin and restyle wardrobe pieces in a local prototype.
 - [Parcel review](https://tianxingji.github.io/#parcels) · Adjust the tolerance on 120 synthetic scans. A one-gram change from 25 g to 26 g changes the review count from 13 to 11.
 - [StudyChick](https://tianxingji.github.io/#study) · See a sample flashcard and the offline review workflow.
