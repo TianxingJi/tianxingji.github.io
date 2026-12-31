@@ -55,6 +55,8 @@ Object.assign(translations.ja,{
  bio2:'C++、JavaScript、Python、JavaでCGの実験やWebツール、学習アプリの開発に取り組んでいます。大阪で勤務できる仕事や、日本国内からフルリモートで参加できる案件を探しています。',allSource:'GitHubを見る'
 });
 const $=id=>document.getElementById(id), all=sel=>Array.from(document.querySelectorAll(sel));
+Object.assign(translations.zh,{frameText:'把同一条广告存进两个收藏板，再回到刚才的搜索结果，需要几步？用 12 条虚构广告，试试两版界面有什么区别。',frameAction:'试试 30 秒小任务',frameBrowse:'浏览素材库'});
+Object.assign(translations.ja,{frameText:'一つの広告を二つのボードに保存し、元の検索結果に戻るまでに何回操作しますか。架空の広告12件を使って、二つの画面を試せます。',frameAction:'30秒のタスクを試す',frameBrowse:'広告一覧を見る'});
 const nodes=all('[data-i]');for(const el of nodes)translations.en[el.dataset.i]=el.textContent;
 const languages=['en','ja','zh'];
 const requestedLanguage=new URLSearchParams(location.search).get('lang');
@@ -68,10 +70,11 @@ function applyLocale(){
  for(const el of all('a.openApp'))el.href=el.getAttribute('href').split('?')[0]+'?lang='+lang;
  for(const [s,k] of Object.entries({'#sculpture':'rotate','#prevShape':'prev','#nextShape':'next','a.pricing':'box','a.invitations':'invite','#resetTolerance':'resetWeight','#board':'grid','.topLink':'back'}))document.querySelector(s).setAttribute('aria-label',t(k));
  for(const a of all('a[data-scene]'))a.href='graphics.html?scene='+a.dataset.scene+'&lang='+lang;
- for(const [id,k] of Object.entries({'toon-tree':'tree','unstable-fluids':'fluid',kinetic:'motion',outfit:'style'})){
-  const el=$(id);
+ for(const [id,k] of Object.entries({'toon-tree':'tree','unstable-fluids':'fluid',kinetic:'motion',outfit:'style',framefile:'frame'})){
+  const el=$(id);if(!el)continue;
   el.querySelector('a.cover').setAttribute('aria-label',el.querySelector('h3').textContent+' · '+t(k+'Action'));
  }
+ for(const a of all('#framefile a'))a.href='framefile.html?lang='+lang+(a.hasAttribute('data-task')?'&task=1':'');
  showFormName();displayCard();route();
 }
 for(const button of all('[data-lang]'))button.onclick=()=>{
