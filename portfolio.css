@@ -85,3 +85,7 @@ html:lang(ja) .nav nav{gap:1.7vw}
  .actions{column-gap:15px}.origin,.actions .action{font-size:13.5px}
  .nav .wordmark{gap:6px}.filters button{padding-inline:9px}
 }
+
+#framefile{grid-column:1/-1}
+#framefile .visual{background:#e4e7fb}
+@media(min-width:761px){#framefile:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.55vw,40px);align-items:center}#framefile .caption{padding:0 3%}}
