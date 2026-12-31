@@ -57,6 +57,8 @@ Object.assign(translations.ja,{
 const $=id=>document.getElementById(id), all=sel=>Array.from(document.querySelectorAll(sel));
 Object.assign(translations.zh,{frameText:'把同一条广告存进两个收藏板，再回到刚才的搜索结果，需要几步？用 12 条虚构广告，试试两版界面有什么区别。',frameAction:'试试 30 秒小任务',frameBrowse:'浏览素材库'});
 Object.assign(translations.ja,{frameText:'一つの広告を二つのボードに保存し、元の検索結果に戻るまでに何回操作しますか。架空の広告12件を使って、二つの画面を試せます。',frameAction:'30秒のタスクを試す',frameBrowse:'広告一覧を見る'});
+Object.assign(translations.zh,{eventText:'翻转唱片，切换婚礼与企业活动。这是给虚构的大阪 DJ 工作室设计的三语网站。试试查询档期和一般咨询，看看两种预览有什么不同。所有选项都是示例。',eventAction:'体验婚礼版',eventSide:'查看企业活动版'});
+Object.assign(translations.ja,{eventText:'レコードを裏返すと、結婚式と企業イベントの画面が切り替わります。大阪にある架空のDJスタジオのために作った3か国語対応のサイトです。送信せずに、日程の相談と一般の質問を試せます。',eventAction:'結婚式のページ',eventSide:'企業イベントのページ'});
 const nodes=all('[data-i]');for(const el of nodes)translations.en[el.dataset.i]=el.textContent;
 const languages=['en','ja','zh'];
 const requestedLanguage=new URLSearchParams(location.search).get('lang');
@@ -70,11 +72,12 @@ function applyLocale(){
  for(const el of all('a.openApp'))el.href=el.getAttribute('href').split('?')[0]+'?lang='+lang;
  for(const [s,k] of Object.entries({'#sculpture':'rotate','#prevShape':'prev','#nextShape':'next','a.pricing':'box','a.invitations':'invite','#resetTolerance':'resetWeight','#board':'grid','.topLink':'back'}))document.querySelector(s).setAttribute('aria-label',t(k));
  for(const a of all('a[data-scene]'))a.href='graphics.html?scene='+a.dataset.scene+'&lang='+lang;
- for(const [id,k] of Object.entries({'toon-tree':'tree','unstable-fluids':'fluid',kinetic:'motion',outfit:'style',framefile:'frame'})){
+ for(const [id,k] of Object.entries({'toon-tree':'tree','unstable-fluids':'fluid',kinetic:'motion',outfit:'style',framefile:'frame','evening-shift':'event'})){
   const el=$(id);if(!el)continue;
   el.querySelector('a.cover').setAttribute('aria-label',el.querySelector('h3').textContent+' · '+t(k+'Action'));
  }
  for(const a of all('#framefile a'))a.href='framefile.html?lang='+lang+(a.hasAttribute('data-task')?'&task=1':'');
+ for(const a of all('#evening-shift a'))a.href='evening-shift.html?lang='+lang+(a.hasAttribute('data-event-b')?'&side=b':'');
  showFormName();displayCard();route();
 }
 for(const button of all('[data-lang]'))button.onclick=()=>{
